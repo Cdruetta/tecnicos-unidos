@@ -30,3 +30,12 @@ app.use(ToastService)
 app.use(ConfirmationService)
 
 app.mount('#app')
+
+// PWA: el service worker sólo se registra en producción y nunca cachea /api.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
+      // Si falla, la app sigue funcionando como sitio web normal.
+    })
+  })
+}

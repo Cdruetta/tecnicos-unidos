@@ -20,15 +20,16 @@
           <Button
             icon="pi pi-user"
             :label="auth.user?.username || 'Perfil'"
+            :aria-label="auth.user?.username || 'Perfil'"
             severity="secondary"
             text
             @click="$router.push('/profile')"
           />
-          <Button icon="pi pi-sign-out" severity="danger" text @click="handleLogout" />
+          <Button icon="pi pi-sign-out" aria-label="Cerrar sesión" severity="danger" text @click="handleLogout" />
         </template>
         <template v-else>
-          <Button label="Ingresar" text @click="$router.push('/login')" />
-          <Button label="Registrarse" @click="$router.push('/register')" />
+          <Button label="Ingresar" icon="pi pi-sign-in" aria-label="Ingresar" text @click="$router.push('/login')" />
+          <Button label="Registrarse" icon="pi pi-user-plus" aria-label="Registrarse" @click="$router.push('/register')" />
         </template>
       </div>
     </div>

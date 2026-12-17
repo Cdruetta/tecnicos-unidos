@@ -575,6 +575,23 @@ a:hover {
 
 /* ---------- Responsive ---------- */
 
+@media (max-width: 480px) {
+  .tu-logo-text {
+    display: none;
+  }
+
+  .app-header .p-button .p-button-label {
+    display: none;
+  }
+
+  .app-header .p-button {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
 @media (max-width: 767px) {
   .tu-container {
     padding: 0 1rem;

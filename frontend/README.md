@@ -1,6 +1,6 @@
 # Técnicos Unidos — Frontend
 
-Vue 3 + Vite + PrimeVue. consume la API en `/api/v1`.
+Vue 3 + Vite + PrimeVue. Consume la API en `/api/v1`.
 
 ## Desarrollo
 
@@ -37,6 +37,17 @@ Ese reenvío hace que el navegador hable siempre con el mismo origen: no hace
 
 > No usar una URL absoluta en `VITE_API_URL`: obligaría a configurar CORS y
 > cookies cross-site en el backend.
+
+## PWA
+
+La app es instalable: `public/manifest.webmanifest` + íconos PNG y un service
+worker (`public/sw.js`) registrado sólo en producción. El service worker guarda
+el app shell para abrir la interfaz offline, pero **nunca cachea `/api`**: las
+llamadas al backend siempre van a la red (necesitás conexión para login,
+descargas y datos).
+
+Si cambiás el contenido del shell y querés invalidar la caché, subí la versión
+de `CACHE` en `public/sw.js`.
 
 ## Estructura
 
