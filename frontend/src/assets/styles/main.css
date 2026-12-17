@@ -1,0 +1,66 @@
+:root {
+  --tu-primary: #1e40af;
+  --tu-primary-dark: #1e3a8a;
+  --tu-primary-light: #3b82f6;
+  --tu-bg: #f8fafc;
+  --tu-surface: #ffffff;
+  --tu-border: #e2e8f0;
+  --tu-text: #1e293b;
+  --tu-text-muted: #64748b;
+  --tu-success: #16a34a;
+  --tu-danger: #dc2626;
+  --tu-warning: #d97706;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #app {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: var(--tu-bg);
+  color: var(--tu-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a {
+  color: var(--tu-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.tu-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.tu-page-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--tu-primary);
+  margin-bottom: 0.25rem;
+}
+
+.tu-page-subtitle {
+  color: var(--tu-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.tu-card {
+  background: var(--tu-surface);
+  border: 1px solid var(--tu-border);
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+}
+
+.tu-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--tu-text-muted);
+}

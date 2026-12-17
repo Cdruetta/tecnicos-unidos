@@ -1,0 +1,121 @@
+name: tecnicos-unidos
+
+services:
+  db:
+    image: postgres:18-alpine
+    container_name: tu_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      # CAMBIO PG18: montar en /var/lib/postgresql (no /var/lib/postgresql/data)
+      - pgdata:/var/lib/postgresql
+    networks: [backend_net]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      # CAMBIO PG18: start_period más alto para initdb en primer arranque
+      start_period: 60s
+
+  redis:
+    image: redis:7-alpine
+    container_name: tu_redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--save", "60", "1"]
+    volumes:
+      - redisdata:/data
+    networks: [backend_net]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  clamav:
+    image: clamav/clamav:stable
+    container_name: tu_clamav
+    restart: unless-stopped
+    environment:
+      CLAMAV_NO_MILTERD: "true"
+    volumes:
+      - clamav_db:/var/lib/clamav
+      - type: bind
+        source: ${STORAGE_ROOT}
+        target: ${STORAGE_ROOT}
+    networks: [backend_net]
+    healthcheck:
+      test: ["CMD-SHELL", "clamdcheck.sh || exit 1"]
+      interval: 60s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: tu_backend
+    restart: unless-stopped
+    env_file: [.env]
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      clamav: {condition: service_healthy}
+    volumes:
+      - type: bind
+        source: ${STORAGE_ROOT}
+        target: ${STORAGE_ROOT}
+    networks: [backend_net]
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      # CAMBIO: healthcheck con curl (evita comillas anidadas problemáticas)
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: tu_worker
+    restart: unless-stopped
+    env_file: [.env]
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      clamav: {condition: service_healthy}
+    volumes:
+      - type: bind
+        source: ${STORAGE_ROOT}
+        target: ${STORAGE_ROOT}
+    networks: [backend_net]
+    command: ["python", "-m", "app.workers.worker"]
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL}
+    container_name: tu_frontend
+    restart: unless-stopped
+    profiles: [local-frontend]
+    networks: [backend_net]
+    expose: ["80"]
+
+volumes:
+  pgdata:
+  redisdata:
+  clamav_db:
+
+networks:
+  backend_net:
+    driver: bridge
+    internal: false
