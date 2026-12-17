@@ -1,10 +1,12 @@
 <template>
   <div class="home">
-    <section class="hero py-6" style="background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);">
-      <div class="tu-container text-center text-white">
-        <h1 class="mt-0 mb-2" style="font-size: 2.5rem; letter-spacing: 1px;">TÉCNICOS UNIDOS</h1>
-        <p class="mt-0 mb-4" style="font-size: 1.125rem; opacity: 0.95;">
-          La comunidad profesional para técnicos informáticos
+    <section class="tu-hero">
+      <div class="tu-container">
+        <span class="tu-hero-badge">Comunidad técnica</span>
+        <h1 class="tu-hero-title">TÉCNICOS UNIDOS</h1>
+        <p class="tu-hero-subtitle">
+          La comunidad profesional donde los técnicos informáticos comparten
+          herramientas, drivers y conocimiento.
         </p>
         <div class="flex justify-content-center gap-2 flex-wrap">
           <Button label="Explorar biblioteca" icon="pi pi-search" severity="contrast" @click="$router.push('/library')" />
@@ -15,24 +17,27 @@
     </section>
 
     <div class="tu-container py-5">
-      <!-- Estadísticas -->
-      <div class="grid mb-5">
-        <div class="col-12 md:col-4">
-          <StatCard label="Usuarios registrados" :value="stats.users" icon="pi pi-users" />
+      <section class="tu-section">
+        <div class="grid">
+          <div class="col-12 md:col-4">
+            <StatCard label="Usuarios registrados" :value="stats.users" icon="pi pi-users" />
+          </div>
+          <div class="col-12 md:col-4">
+            <StatCard label="Recursos disponibles" :value="stats.resources" icon="pi pi-folder-open"
+                      bg-color="#dcfce7" fg-color="#166534" />
+          </div>
+          <div class="col-12 md:col-4">
+            <StatCard label="Descargas totales" :value="stats.downloads" icon="pi pi-download"
+                      bg-color="#fef3c7" fg-color="#92400e" />
+          </div>
         </div>
-        <div class="col-12 md:col-4">
-          <StatCard label="Recursos disponibles" :value="stats.resources" icon="pi pi-folder-open"
-                    bg-color="#dcfce7" fg-color="#166534" />
-        </div>
-        <div class="col-12 md:col-4">
-          <StatCard label="Descargas totales" :value="stats.downloads" icon="pi pi-download"
-                    bg-color="#fef3c7" fg-color="#92400e" />
-        </div>
-      </div>
+      </section>
 
-      <!-- Categorías -->
-      <div class="mb-5">
-        <h2 class="mb-3">Categorías</h2>
+      <section v-if="categories.length" class="tu-section">
+        <div class="tu-section-header">
+          <h2 class="tu-section-title">Categorías</h2>
+          <RouterLink to="/library" class="text-sm font-medium">Ver biblioteca →</RouterLink>
+        </div>
         <div class="flex flex-wrap gap-2">
           <Button
             v-for="cat in categories"
@@ -45,13 +50,12 @@
             @click="$router.push({ path: '/library', query: { category_id: cat.id } })"
           />
         </div>
-      </div>
+      </section>
 
-      <!-- Últimos recursos -->
-      <div class="mb-5">
-        <div class="flex align-items-center justify-content-between mb-3">
-          <h2 class="m-0">Últimos recursos</h2>
-          <RouterLink to="/library" class="text-sm">Ver todos →</RouterLink>
+      <section class="tu-section">
+        <div class="tu-section-header">
+          <h2 class="tu-section-title">Últimos recursos</h2>
+          <RouterLink to="/library" class="text-sm font-medium">Ver todos →</RouterLink>
         </div>
         <div v-if="loadingLatest" class="tu-empty">Cargando…</div>
         <div v-else-if="!latest.length" class="tu-empty">Todavía no hay recursos publicados.</div>
@@ -60,13 +64,12 @@
             <ResourceCard :resource="r" />
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- Populares -->
-      <div>
-        <div class="flex align-items-center justify-content-between mb-3">
-          <h2 class="m-0">Más descargados</h2>
-          <RouterLink to="/library" class="text-sm">Ver todos →</RouterLink>
+      <section class="tu-section">
+        <div class="tu-section-header">
+          <h2 class="tu-section-title">Más descargados</h2>
+          <RouterLink to="/library" class="text-sm font-medium">Ver todos →</RouterLink>
         </div>
         <div v-if="loadingPopular" class="tu-empty">Cargando…</div>
         <div v-else-if="!popular.length" class="tu-empty">Todavía no hay descargas.</div>
@@ -75,7 +78,7 @@
             <ResourceCard :resource="r" />
           </div>
         </div>
-      </div>
+      </section>
     </div>
   </div>
 </template>

@@ -1,7 +1,7 @@
 <template>
   <div class="tu-container py-4">
     <div v-if="loading" class="tu-empty">Cargando…</div>
-    <div v-else-if="error" class="tu-empty" style="color: #991b1b;">{{ error }}</div>
+    <div v-else-if="error" class="tu-alert tu-alert--error">{{ error }}</div>
     <div v-else-if="resource">
       <div class="mb-3">
         <Button icon="pi pi-arrow-left" label="Volver a la biblioteca" text @click="$router.push('/library')" />
@@ -24,7 +24,7 @@
               <Tag :value="resource.status" :severity="statusSeverity(resource.status)" />
             </div>
 
-            <div class="p-3 border-round mb-3" style="background: #f1f5f9;">
+            <div class="tu-info-panel p-3 mb-3">
               <div class="flex align-items-center gap-2 mb-2">
                 <i class="pi pi-file text-primary"></i>
                 <strong>{{ resource.original_filename }}</strong>
@@ -37,7 +37,7 @@
             </div>
 
             <h3>Descripción</h3>
-            <p style="white-space: pre-wrap;">{{ resource.description }}</p>
+            <p class="tu-prewrap">{{ resource.description }}</p>
 
             <div v-if="resource.tags?.length" class="mt-3">
               <h3>Etiquetas</h3>

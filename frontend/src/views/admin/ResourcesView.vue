@@ -7,7 +7,7 @@
       </div>
     </div>
 
-    <div class="tu-card p-0">
+    <div class="tu-card tu-table-card">
       <DataTable :value="items" :loading="loading" paginator :rows="20" :totalRecords="total"
                  :lazy="true" :first="first" @page="onPage">
         <Column field="id" header="ID" style="width: 70px" />

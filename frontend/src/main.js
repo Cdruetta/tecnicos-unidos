@@ -1,7 +1,7 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import PrimeVue from 'primevue/config'
-import Aura from '@primevue/themes/aura'
+import themePreset from './theme/preset'
 import ToastService from 'primevue/toastservice'
 import ConfirmationService from 'primevue/confirmationservice'
 
@@ -18,9 +18,11 @@ app.use(createPinia())
 app.use(router)
 app.use(PrimeVue, {
   theme: {
-    preset: Aura,
+    preset: themePreset,
     options: {
       darkModeSelector: '.app-dark',
+      // Permite que nuestros estilos ganen sin pelear con el orden de inyección.
+      cssLayer: { name: 'primevue', order: 'primevue' },
     },
   },
 })

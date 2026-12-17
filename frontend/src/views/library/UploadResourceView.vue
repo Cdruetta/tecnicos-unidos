@@ -1,6 +1,6 @@
 <template>
   <div class="tu-container py-4">
-    <div class="mb-4">
+    <div class="tu-page-header">
       <h1 class="tu-page-title">Subir recurso</h1>
       <p class="tu-page-subtitle">Compartí un programa, driver, manual o cualquier herramienta útil</p>
     </div>
@@ -9,23 +9,23 @@
       <form @submit.prevent="handleSubmit" class="flex flex-column gap-3">
         <div class="grid">
           <div class="col-12 md:col-8">
-            <label class="block text-sm font-medium mb-1">Título *</label>
+            <label class="tu-label">Título *</label>
             <InputText v-model="form.title" class="w-full" required />
           </div>
           <div class="col-12 md:col-4">
-            <label class="block text-sm font-medium mb-1">Versión</label>
+            <label class="tu-label">Versión</label>
             <InputText v-model="form.version" class="w-full" placeholder="1.0" />
           </div>
         </div>
 
         <div>
-          <label class="block text-sm font-medium mb-1">Descripción *</label>
+          <label class="tu-label">Descripción *</label>
           <Textarea v-model="form.description" class="w-full" rows="4" required />
         </div>
 
         <div class="grid">
           <div class="col-12 md:col-4">
-            <label class="block text-sm font-medium mb-1">Tipo de recurso *</label>
+            <label class="tu-label">Tipo de recurso *</label>
             <Select
               v-model="form.resource_type"
               :options="resourceTypes"
@@ -35,7 +35,7 @@
             />
           </div>
           <div class="col-12 md:col-4">
-            <label class="block text-sm font-medium mb-1">Categoría *</label>
+            <label class="tu-label">Categoría *</label>
             <Select
               v-model="form.category_id"
               :options="categoriesStore.topLevel()"
@@ -48,7 +48,7 @@
             />
           </div>
           <div class="col-12 md:col-4">
-            <label class="block text-sm font-medium mb-1">Subcategoría</label>
+            <label class="tu-label">Subcategoría</label>
             <Select
               v-model="form.subcategory_id"
               :options="subcategories"
@@ -63,12 +63,12 @@
         </div>
 
         <div>
-          <label class="block text-sm font-medium mb-1">Etiquetas (separadas por coma)</label>
+          <label class="tu-label">Etiquetas (separadas por coma)</label>
           <InputText v-model="form.tag_names" class="w-full" placeholder="Windows 11, driver, asus" />
         </div>
 
         <div>
-          <label class="block text-sm font-medium mb-1">Archivo *</label>
+          <label class="tu-label">Archivo *</label>
           <FileUpload
             mode="advanced"
             :auto="false"
@@ -89,7 +89,7 @@
           <small class="text-color-secondary">{{ uploadProgress }}%</small>
         </div>
 
-        <div v-if="error" class="p-2 border-round text-sm" style="background: #fee2e2; color: #991b1b;">
+        <div v-if="error" class="tu-alert tu-alert--error">
           {{ error }}
         </div>
 

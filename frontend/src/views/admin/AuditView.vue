@@ -5,7 +5,7 @@
       <p class="tu-page-subtitle">Registro de acciones de los usuarios</p>
     </div>
 
-    <div class="tu-card p-0">
+    <div class="tu-card tu-table-card">
       <DataTable :value="items" :loading="loading" paginator :rows="50" :totalRecords="total"
                  :lazy="true" :first="first" @page="onPage">
         <Column field="id" header="ID" style="width: 80px" />

@@ -6,11 +6,11 @@
     </p>
     <form @submit.prevent="handleSubmit" class="flex flex-column gap-3">
       <div>
-        <label class="block text-sm font-medium mb-1">Email</label>
+        <label class="tu-label">Email</label>
         <InputText v-model="email" type="email" class="w-full" required autofocus />
       </div>
 
-      <div v-if="sent" class="p-2 border-round text-sm" style="background: #dcfce7; color: #166534;">
+      <div v-if="sent" class="tu-alert tu-alert--success">
         Si el email existe, te enviamos instrucciones.
       </div>
 

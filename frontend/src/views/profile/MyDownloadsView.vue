@@ -1,6 +1,6 @@
 <template>
   <div class="tu-container py-4">
-    <div class="mb-4">
+    <div class="tu-page-header">
       <h1 class="tu-page-title">Mis descargas</h1>
       <p class="tu-page-subtitle">Historial de recursos que descargaste</p>
     </div>
@@ -9,7 +9,7 @@
     <div v-else-if="!items.length" class="tu-empty">
       Todavía no descargaste ningún recurso.
     </div>
-    <div v-else class="tu-card p-0">
+    <div v-else class="tu-card tu-table-card">
       <DataTable :value="items" paginator :rows="20" :rowsPerPageOptions="[20, 50, 100]">
         <Column field="id" header="ID" style="width: 80px" />
         <Column field="resource_id" header="Recurso" />

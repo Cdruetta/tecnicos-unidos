@@ -3,15 +3,15 @@
     <h2 class="mt-0 mb-3 text-primary">Ingresar</h2>
     <form @submit.prevent="handleSubmit" class="flex flex-column gap-3">
       <div>
-        <label class="block text-sm font-medium mb-1">Email</label>
+        <label class="tu-label">Email</label>
         <InputText v-model="email" type="email" class="w-full" required autofocus />
       </div>
       <div>
-        <label class="block text-sm font-medium mb-1">Contraseña</label>
+        <label class="tu-label">Contraseña</label>
         <Password v-model="password" class="w-full" inputClass="w-full" toggleMask :feedback="false" required />
       </div>
 
-      <div v-if="error" class="p-2 border-round text-sm" style="background: #fee2e2; color: #991b1b;">
+      <div v-if="error" class="tu-alert tu-alert--error">
         {{ error }}
       </div>
 

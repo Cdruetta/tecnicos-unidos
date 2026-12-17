@@ -8,7 +8,7 @@
       <Button label="Crear categoría" icon="pi pi-plus" @click="openCreate" />
     </div>
 
-    <div class="tu-card p-0">
+    <div class="tu-card tu-table-card">
       <DataTable :value="categories" :loading="loading">
         <Column field="id" header="ID" style="width: 70px" />
         <Column field="name" header="Nombre" />
@@ -37,21 +37,21 @@
     <Dialog v-model:visible="dialogVisible" :header="editMode ? 'Editar categoría' : 'Crear categoría'" modal :style="{ width: '500px' }">
       <div class="flex flex-column gap-3">
         <div>
-          <label class="block text-sm font-medium mb-1">Nombre</label>
+          <label class="tu-label">Nombre</label>
           <InputText v-model="form.name" class="w-full" />
         </div>
         <div>
-          <label class="block text-sm font-medium mb-1">Descripción</label>
+          <label class="tu-label">Descripción</label>
           <Textarea v-model="form.description" class="w-full" rows="2" />
         </div>
         <div class="grid">
           <div class="col-6">
-            <label class="block text-sm font-medium mb-1">Padre</label>
+            <label class="tu-label">Padre</label>
             <Select v-model="form.parent_id" :options="parentOptions" optionLabel="name" optionValue="id"
                     placeholder="Ninguno" showClear class="w-full" />
           </div>
           <div class="col-6">
-            <label class="block text-sm font-medium mb-1">Orden</label>
+            <label class="tu-label">Orden</label>
             <InputNumber v-model="form.sort_order" class="w-full" />
           </div>
         </div>

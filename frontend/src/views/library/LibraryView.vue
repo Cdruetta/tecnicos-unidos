@@ -1,6 +1,6 @@
 <template>
   <div class="tu-container py-4">
-    <div class="mb-4">
+    <div class="tu-page-header">
       <h1 class="tu-page-title">Biblioteca</h1>
       <p class="tu-page-subtitle">Explorá todos los recursos compartidos por la comunidad</p>
     </div>
@@ -17,7 +17,7 @@
       </div>
 
       <div v-if="store.loading" class="tu-empty">Cargando…</div>
-      <div v-else-if="store.error" class="tu-empty" style="color: #991b1b;">
+      <div v-else-if="store.error" class="tu-alert tu-alert--error">
         Error: {{ store.error }}
       </div>
       <div v-else-if="!store.items.length" class="tu-empty">

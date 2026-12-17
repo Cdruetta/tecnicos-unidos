@@ -1,12 +1,11 @@
 <template>
-  <div class="tu-card stat-card flex align-items-center gap-3">
-    <div class="stat-icon flex align-items-center justify-content-center border-round"
-         :style="{ background: bgColor, color: fgColor, width: '56px', height: '56px' }">
-      <i :class="icon" style="font-size: 1.5rem;"></i>
+  <div class="tu-card tu-interactive flex align-items-center gap-3">
+    <div class="tu-stat-icon" :style="{ background: bgColor, color: fgColor }">
+      <i :class="icon"></i>
     </div>
-    <div class="flex-1">
-      <div class="text-sm text-color-secondary">{{ label }}</div>
-      <div class="font-bold" style="font-size: 1.75rem; line-height: 1.1;">{{ value }}</div>
+    <div class="flex-1 min-w-0">
+      <div class="text-sm tu-muted">{{ label }}</div>
+      <div class="tu-value">{{ value }}</div>
     </div>
   </div>
 </template>

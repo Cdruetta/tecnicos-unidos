@@ -3,32 +3,32 @@
     <h2 class="mt-0 mb-3 text-primary">Crear cuenta</h2>
     <form @submit.prevent="handleSubmit" class="flex flex-column gap-3">
       <div>
-        <label class="block text-sm font-medium mb-1">Usuario</label>
+        <label class="tu-label">Usuario</label>
         <InputText v-model="form.username" class="w-full" required />
       </div>
       <div>
-        <label class="block text-sm font-medium mb-1">Email</label>
+        <label class="tu-label">Email</label>
         <InputText v-model="form.email" type="email" class="w-full" required />
       </div>
       <div class="grid">
         <div class="col-6">
-          <label class="block text-sm font-medium mb-1">Nombre</label>
+          <label class="tu-label">Nombre</label>
           <InputText v-model="form.first_name" class="w-full" />
         </div>
         <div class="col-6">
-          <label class="block text-sm font-medium mb-1">Apellido</label>
+          <label class="tu-label">Apellido</label>
           <InputText v-model="form.last_name" class="w-full" />
         </div>
       </div>
       <div>
-        <label class="block text-sm font-medium mb-1">Contraseña</label>
+        <label class="tu-label">Contraseña</label>
         <Password v-model="form.password" class="w-full" inputClass="w-full" toggleMask required />
       </div>
 
-      <div v-if="error" class="p-2 border-round text-sm" style="background: #fee2e2; color: #991b1b;">
+      <div v-if="error" class="tu-alert tu-alert--error">
         {{ error }}
       </div>
-      <div v-if="success" class="p-2 border-round text-sm" style="background: #dcfce7; color: #166534;">
+      <div v-if="success" class="tu-alert tu-alert--success">
         {{ success }}
       </div>
 

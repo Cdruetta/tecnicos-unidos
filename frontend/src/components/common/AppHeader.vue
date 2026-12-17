@@ -1,18 +1,16 @@
 <template>
-  <header class="app-header bg-white border-bottom-1 surface-border">
-    <div class="tu-container flex align-items-center justify-content-between py-3">
-      <div class="flex align-items-center gap-3">
-        <RouterLink to="/" class="no-underline flex align-items-center gap-2">
-          <i class="pi pi-desktop text-primary" style="font-size: 1.75rem;"></i>
-          <span class="text-primary font-bold" style="font-size: 1.25rem; letter-spacing: 0.5px;">TÉCNICOS UNIDOS</span>
-        </RouterLink>
-      </div>
+  <header class="app-header">
+    <div class="tu-container flex align-items-center justify-content-between py-3 gap-3">
+      <RouterLink to="/" class="no-underline flex align-items-center gap-2">
+        <span class="tu-logo-mark"><i class="pi pi-desktop"></i></span>
+        <span class="tu-logo-text">TÉCNICOS UNIDOS</span>
+      </RouterLink>
 
-      <nav class="hidden md:flex align-items-center gap-3">
-        <RouterLink to="/library" class="header-link">Biblioteca</RouterLink>
-        <RouterLink v-if="auth.isAuthenticated" to="/upload" class="header-link">Subir</RouterLink>
-        <RouterLink v-if="auth.isAuthenticated" to="/my-resources" class="header-link">Mis recursos</RouterLink>
-        <RouterLink v-if="auth.isAdmin" to="/admin" class="header-link">
+      <nav class="hidden md:flex align-items-center gap-2">
+        <RouterLink to="/library" class="tu-header-link">Biblioteca</RouterLink>
+        <RouterLink v-if="auth.isAuthenticated" to="/upload" class="tu-header-link">Subir</RouterLink>
+        <RouterLink v-if="auth.isAuthenticated" to="/my-resources" class="tu-header-link">Mis recursos</RouterLink>
+        <RouterLink v-if="auth.isAdmin" to="/admin" class="tu-header-link">
           <i class="pi pi-cog mr-1"></i>Admin
         </RouterLink>
       </nav>
@@ -37,10 +35,10 @@
 
     <!-- Menú móvil -->
     <nav class="md:hidden border-top-1 surface-border p-2 flex flex-wrap gap-2">
-      <RouterLink to="/library" class="header-link p-2">Biblioteca</RouterLink>
-      <RouterLink v-if="auth.isAuthenticated" to="/upload" class="header-link p-2">Subir</RouterLink>
-      <RouterLink v-if="auth.isAuthenticated" to="/my-resources" class="header-link p-2">Mis recursos</RouterLink>
-      <RouterLink v-if="auth.isAdmin" to="/admin" class="header-link p-2">Admin</RouterLink>
+      <RouterLink to="/library" class="tu-header-link p-2">Biblioteca</RouterLink>
+      <RouterLink v-if="auth.isAuthenticated" to="/upload" class="tu-header-link p-2">Subir</RouterLink>
+      <RouterLink v-if="auth.isAuthenticated" to="/my-resources" class="tu-header-link p-2">Mis recursos</RouterLink>
+      <RouterLink v-if="auth.isAdmin" to="/admin" class="tu-header-link p-2">Admin</RouterLink>
     </nav>
   </header>
 </template>
@@ -58,25 +56,3 @@ async function handleLogout() {
   router.push('/')
 }
 </script>
-
-<style scoped>
-.app-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-.header-link {
-  color: var(--tu-text);
-  font-weight: 500;
-  padding: 0.5rem 0.75rem;
-  border-radius: 6px;
-}
-.header-link:hover {
-  background: #f1f5f9;
-  text-decoration: none;
-}
-.header-link.router-link-active {
-  background: #dbeafe;
-  color: var(--tu-primary);
-}
-</style>

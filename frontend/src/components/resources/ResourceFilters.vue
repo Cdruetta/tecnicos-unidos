@@ -1,8 +1,12 @@
 <template>
   <div class="tu-card">
+    <div class="flex align-items-center gap-2 mb-3">
+      <i class="pi pi-filter text-primary"></i>
+      <span class="font-bold">Buscar y filtrar</span>
+    </div>
     <div class="grid">
       <div class="col-12 md:col-6 lg:col-4">
-        <label class="block text-sm font-medium mb-1">Buscar</label>
+        <label class="tu-label">Buscar</label>
         <InputText
           v-model="local.search"
           placeholder="Título o descripción…"
@@ -12,7 +16,7 @@
       </div>
 
       <div class="col-12 md:col-6 lg:col-2">
-        <label class="block text-sm font-medium mb-1">Categoría</label>
+        <label class="tu-label">Categoría</label>
         <Select
           v-model="local.category_id"
           :options="categoriesStore.topLevel()"
@@ -26,7 +30,7 @@
       </div>
 
       <div class="col-12 md:col-6 lg:col-2">
-        <label class="block text-sm font-medium mb-1">Subcategoría</label>
+        <label class="tu-label">Subcategoría</label>
         <Select
           v-model="local.subcategory_id"
           :options="subcategories"
@@ -40,7 +44,7 @@
       </div>
 
       <div class="col-12 md:col-6 lg:col-2">
-        <label class="block text-sm font-medium mb-1">Ordenar</label>
+        <label class="tu-label">Ordenar</label>
         <Select
           v-model="local.sort"
           :options="sortOptions"

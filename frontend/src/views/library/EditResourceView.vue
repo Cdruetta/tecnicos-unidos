@@ -1,33 +1,33 @@
 <template>
   <div class="tu-container py-4">
-    <div class="mb-4">
+    <div class="tu-page-header">
       <h1 class="tu-page-title">Editar recurso</h1>
     </div>
 
     <div v-if="loading" class="tu-empty">Cargando…</div>
-    <div v-else-if="error" class="tu-empty" style="color: #991b1b;">{{ error }}</div>
+    <div v-else-if="error" class="tu-alert tu-alert--error">{{ error }}</div>
     <div v-else class="tu-card">
       <form @submit.prevent="handleSubmit" class="flex flex-column gap-3">
         <div>
-          <label class="block text-sm font-medium mb-1">Título</label>
+          <label class="tu-label">Título</label>
           <InputText v-model="form.title" class="w-full" required />
         </div>
         <div>
-          <label class="block text-sm font-medium mb-1">Descripción</label>
+          <label class="tu-label">Descripción</label>
           <Textarea v-model="form.description" class="w-full" rows="4" required />
         </div>
         <div class="grid">
           <div class="col-12 md:col-6">
-            <label class="block text-sm font-medium mb-1">Versión</label>
+            <label class="tu-label">Versión</label>
             <InputText v-model="form.version" class="w-full" />
           </div>
           <div class="col-12 md:col-6">
-            <label class="block text-sm font-medium mb-1">Etiquetas (coma)</label>
+            <label class="tu-label">Etiquetas (coma)</label>
             <InputText v-model="form.tag_names" class="w-full" />
           </div>
         </div>
 
-        <div v-if="error" class="p-2 border-round text-sm" style="background: #fee2e2; color: #991b1b;">
+        <div v-if="error" class="tu-alert tu-alert--error">
           {{ error }}
         </div>
 

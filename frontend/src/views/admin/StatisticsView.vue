@@ -4,7 +4,7 @@
     <p class="tu-page-subtitle">Análisis detallado de la plataforma</p>
 
     <div v-if="loading" class="tu-empty">Cargando…</div>
-    <div v-else-if="error" class="tu-empty" style="color: #991b1b;">{{ error }}</div>
+    <div v-else-if="error" class="tu-alert tu-alert--error">{{ error }}</div>
     <template v-else-if="data">
       <div class="grid">
         <div class="col-12 md:col-6 lg:col-3">

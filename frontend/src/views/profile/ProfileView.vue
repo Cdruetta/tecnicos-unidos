@@ -1,6 +1,6 @@
 <template>
   <div class="tu-container py-4">
-    <div class="mb-4">
+    <div class="tu-page-header">
       <h1 class="tu-page-title">Mi perfil</h1>
       <p class="tu-page-subtitle">Gestioná tu información personal y contraseña</p>
     </div>
@@ -11,24 +11,24 @@
           <h3 class="mt-0">Datos personales</h3>
           <form @submit.prevent="saveProfile" class="flex flex-column gap-3">
             <div>
-              <label class="block text-sm font-medium mb-1">Usuario</label>
+              <label class="tu-label">Usuario</label>
               <InputText :modelValue="auth.user?.username" class="w-full" disabled />
             </div>
             <div>
-              <label class="block text-sm font-medium mb-1">Email</label>
+              <label class="tu-label">Email</label>
               <InputText v-model="profileForm.email" type="email" class="w-full" />
             </div>
             <div class="grid">
               <div class="col-6">
-                <label class="block text-sm font-medium mb-1">Nombre</label>
+                <label class="tu-label">Nombre</label>
                 <InputText v-model="profileForm.first_name" class="w-full" />
               </div>
               <div class="col-6">
-                <label class="block text-sm font-medium mb-1">Apellido</label>
+                <label class="tu-label">Apellido</label>
                 <InputText v-model="profileForm.last_name" class="w-full" />
               </div>
             </div>
-            <div v-if="profileError" class="p-2 border-round text-sm" style="background: #fee2e2; color: #991b1b;">
+            <div v-if="profileError" class="tu-alert tu-alert--error">
               {{ profileError }}
             </div>
             <div class="flex justify-content-end">
@@ -43,14 +43,14 @@
           <h3 class="mt-0">Cambiar contraseña</h3>
           <form @submit.prevent="changePassword" class="flex flex-column gap-3">
             <div>
-              <label class="block text-sm font-medium mb-1">Contraseña actual</label>
+              <label class="tu-label">Contraseña actual</label>
               <Password v-model="pwForm.current_password" class="w-full" inputClass="w-full" toggleMask :feedback="false" required />
             </div>
             <div>
-              <label class="block text-sm font-medium mb-1">Nueva contraseña</label>
+              <label class="tu-label">Nueva contraseña</label>
               <Password v-model="pwForm.new_password" class="w-full" inputClass="w-full" toggleMask required />
             </div>
-            <div v-if="pwError" class="p-2 border-round text-sm" style="background: #fee2e2; color: #991b1b;">
+            <div v-if="pwError" class="tu-alert tu-alert--error">
               {{ pwError }}
             </div>
             <div class="flex justify-content-end">

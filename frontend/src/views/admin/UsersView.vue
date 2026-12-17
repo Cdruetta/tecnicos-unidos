@@ -8,7 +8,7 @@
       <Button label="Crear usuario" icon="pi pi-user-plus" @click="openCreate" />
     </div>
 
-    <div class="tu-card p-0">
+    <div class="tu-card tu-table-card">
       <DataTable :value="users" :loading="loading" paginator :rows="20" :totalRecords="total"
                  :lazy="true" :first="first" @page="onPage">
         <Column field="id" header="ID" style="width: 70px" />
@@ -47,29 +47,29 @@
     <Dialog v-model:visible="dialogVisible" :header="editMode ? 'Editar usuario' : 'Crear usuario'" modal :style="{ width: '500px' }">
       <div class="flex flex-column gap-3">
         <div v-if="!editMode">
-          <label class="block text-sm font-medium mb-1">Usuario</label>
+          <label class="tu-label">Usuario</label>
           <InputText v-model="form.username" class="w-full" />
         </div>
         <div>
-          <label class="block text-sm font-medium mb-1">Email</label>
+          <label class="tu-label">Email</label>
           <InputText v-model="form.email" type="email" class="w-full" />
         </div>
         <div v-if="!editMode">
-          <label class="block text-sm font-medium mb-1">Contraseña</label>
+          <label class="tu-label">Contraseña</label>
           <Password v-model="form.password" class="w-full" inputClass="w-full" toggleMask :feedback="false" />
         </div>
         <div class="grid">
           <div class="col-6">
-            <label class="block text-sm font-medium mb-1">Nombre</label>
+            <label class="tu-label">Nombre</label>
             <InputText v-model="form.first_name" class="w-full" />
           </div>
           <div class="col-6">
-            <label class="block text-sm font-medium mb-1">Apellido</label>
+            <label class="tu-label">Apellido</label>
             <InputText v-model="form.last_name" class="w-full" />
           </div>
         </div>
         <div>
-          <label class="block text-sm font-medium mb-1">Rol</label>
+          <label class="tu-label">Rol</label>
           <Select v-model="form.role" :options="['USER', 'ADMIN']" class="w-full" />
         </div>
       </div>
@@ -84,7 +84,7 @@
       <div class="flex flex-column gap-3">
         <p class="m-0">Usuario: <strong>{{ selectedUser?.username }}</strong></p>
         <div>
-          <label class="block text-sm font-medium mb-1">Nueva contraseña</label>
+          <label class="tu-label">Nueva contraseña</label>
           <Password v-model="newPassword" class="w-full" inputClass="w-full" toggleMask />
         </div>
       </div>

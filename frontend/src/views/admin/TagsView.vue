@@ -11,7 +11,7 @@
       </div>
     </div>
 
-    <div class="tu-card p-0">
+    <div class="tu-card tu-table-card">
       <DataTable :value="tags" :loading="loading">
         <Column field="id" header="ID" style="width: 70px" />
         <Column field="name" header="Nombre" />
