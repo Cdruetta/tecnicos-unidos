@@ -543,6 +543,12 @@ a:hover {
   font-weight: 600;
 }
 
+/* En pantallas chicas las tablas anchas se desplazan en vez de cortarse. */
+.tu-table-card .p-datatable {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 .tu-table-card .p-datatable-thead > tr > th {
   padding: 0.85rem 1rem;
   border-bottom: 1px solid var(--tu-border);
