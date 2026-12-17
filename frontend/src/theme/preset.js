@@ -1,7 +1,7 @@
-import { definePreset } from '@primevue/themes'
+﻿import { definePreset } from '@primevue/themes'
 import Aura from '@primevue/themes/aura'
 
-/** Tema de la app: Aura con identidad azul y componentes más redondeados. */
+/** App theme: Aura with slate/blue identity and sober 8px radius. */
 export default definePreset(Aura, {
   semantic: {
     primary: {
@@ -18,12 +18,12 @@ export default definePreset(Aura, {
       950: '{blue.950}',
     },
     formField: {
-      borderRadius: '10px',
+      borderRadius: '8px',
       paddingX: '0.875rem',
       paddingY: '0.625rem',
     },
     content: {
-      borderRadius: '12px',
+      borderRadius: '8px',
     },
     focusRing: {
       width: '2px',
@@ -33,27 +33,27 @@ export default definePreset(Aura, {
   components: {
     button: {
       root: {
-        borderRadius: '10px',
+        borderRadius: '8px',
         gap: '0.5rem',
       },
     },
     card: {
       root: {
-        borderRadius: '14px',
-        shadow: '0 8px 24px -16px rgba(15, 23, 42, 0.35)',
+        borderRadius: '8px',
+        shadow: 'none',
       },
       body: {
-        padding: '1.25rem',
+        padding: '1rem',
       },
     },
     inputtext: {
       root: {
-        borderRadius: '10px',
+        borderRadius: '8px',
       },
     },
     select: {
       root: {
-        borderRadius: '10px',
+        borderRadius: '8px',
       },
     },
   },

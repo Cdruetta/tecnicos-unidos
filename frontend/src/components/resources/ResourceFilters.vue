@@ -1,13 +1,14 @@
-<template>
+﻿<template>
   <div class="tu-card">
     <div class="flex align-items-center gap-2 mb-3">
-      <i class="pi pi-filter text-primary"></i>
+      <i class="pi pi-filter"></i>
       <span class="font-bold">Buscar y filtrar</span>
     </div>
     <div class="grid">
       <div class="col-12 md:col-6 lg:col-4">
-        <label class="tu-label">Buscar</label>
+        <label class="tu-label" for="filter-search">Buscar</label>
         <InputText
+          id="filter-search"
           v-model="local.search"
           placeholder="Título o descripción…"
           class="w-full"
@@ -16,8 +17,9 @@
       </div>
 
       <div class="col-12 md:col-6 lg:col-2">
-        <label class="tu-label">Categoría</label>
+        <label class="tu-label" for="filter-category">Categoría</label>
         <Select
+          id="filter-category"
           v-model="local.category_id"
           :options="categoriesStore.topLevel()"
           optionLabel="name"
@@ -30,8 +32,9 @@
       </div>
 
       <div class="col-12 md:col-6 lg:col-2">
-        <label class="tu-label">Subcategoría</label>
+        <label class="tu-label" for="filter-subcategory">Subcategoría</label>
         <Select
+          id="filter-subcategory"
           v-model="local.subcategory_id"
           :options="subcategories"
           optionLabel="name"
@@ -44,8 +47,9 @@
       </div>
 
       <div class="col-12 md:col-6 lg:col-2">
-        <label class="tu-label">Ordenar</label>
+        <label class="tu-label" for="filter-sort">Ordenar</label>
         <Select
+          id="filter-sort"
           v-model="local.sort"
           :options="sortOptions"
           optionLabel="label"
@@ -56,7 +60,7 @@
 
       <div class="col-12 lg:col-2 flex align-items-end gap-2">
         <Button label="Aplicar" icon="pi pi-search" class="flex-1" @click="apply" />
-        <Button icon="pi pi-times" severity="secondary" text @click="clear" />
+        <Button icon="pi pi-times" severity="secondary" text aria-label="Limpiar filtros" @click="clear" />
       </div>
     </div>
   </div>

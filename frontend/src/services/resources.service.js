@@ -1,4 +1,4 @@
-import api from './api'
+﻿import api from './api'
 
 export const resourcesService = {
   async list(params = {}) {
@@ -29,15 +29,15 @@ export const resourcesService = {
     return data
   },
 
-  downloadUrl(id) {
-    return `${api.defaults.baseURL}/resources/${id}/download`
+  async createDownloadToken(id) {
+    const { data } = await api.post(`/resources/${id}/download-token`)
+    return data
   },
 
-  async download(id) {
-    const response = await api.get(`/resources/${id}/download`, {
-      responseType: 'blob',
-    })
-    return response
+  async downloadUrl(id) {
+    const { token } = await this.createDownloadToken(id)
+    const base = api.defaults.baseURL || '/api/v1'
+    return `${base}/resources/${id}/download?token=${encodeURIComponent(token)}`
   },
 }
 

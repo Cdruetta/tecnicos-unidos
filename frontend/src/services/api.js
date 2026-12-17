@@ -33,12 +33,23 @@ api.interceptors.request.use((config) => {
   return config
 })
 
+const AUTH_ENDPOINTS_NO_REFRESH = ['/auth/login', '/auth/refresh', '/auth/logout']
+
+function shouldSkipRefresh(url = '') {
+  return AUTH_ENDPOINTS_NO_REFRESH.some((path) => url.includes(path))
+}
+
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
     const original = error.config
 
-    if (error.response?.status === 401 && !original._retry) {
+    if (
+      error.response?.status === 401 &&
+      original &&
+      !original._retry &&
+      !shouldSkipRefresh(original.url)
+    ) {
       if (isRefreshing) {
         return new Promise((resolve, reject) => {
           pendingRequests.push({ resolve, reject })

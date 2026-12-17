@@ -1,9 +1,9 @@
-<template>
+﻿<template>
   <div class="tu-container py-4">
-    <div class="flex align-items-center justify-content-between mb-4">
+    <div class="flex align-items-center justify-content-between mb-4 gap-3 flex-wrap">
       <div>
         <h1 class="tu-page-title">Mis recursos</h1>
-        <p class="tu-page-subtitle">Todos los recursos que publicaste</p>
+        <p class="tu-page-subtitle">Todos los recursos que publicaste.</p>
       </div>
       <Button label="Subir nuevo" icon="pi pi-upload" @click="$router.push('/upload')" />
     </div>
@@ -26,14 +26,18 @@
           </template>
           <template #subtitle>
             <div class="flex align-items-center gap-2 text-sm">
-              <Tag :value="r.status" :severity="statusSeverity(r.status)" />
-              <span class="text-color-secondary">{{ r.resource_type }}</span>
+              <Tag :value="statusLabel(r.status)" :severity="statusSeverity(r.status)" />
+              <span class="text-color-secondary">{{ resourceTypeLabel(r.resource_type) }}</span>
             </div>
           </template>
           <template #content>
-            <div class="flex flex-column gap-1 text-sm text-color-secondary">
-              <div><i class="pi pi-download mr-1"></i>{{ r.download_count }} descargas</div>
-              <div><i class="pi pi-calendar mr-1"></i>{{ formatDate(r.created_at) }}</div>
+            <div class="flex flex-column gap-2 text-sm text-color-secondary">
+              <div><i class="pi pi-download mr-1"></i><span class="mono">{{ r.download_count }}</span> descargas</div>
+              <div><i class="pi pi-calendar mr-1"></i><span class="mono">{{ formatDate(r.created_at) }}</span></div>
+              <div v-if="r.scan_result && r.status === 'RECHAZADO'" class="tu-alert tu-alert--error">
+                <strong>Motivo del rechazo:</strong>
+                <div class="mt-1">{{ r.scan_result }}</div>
+              </div>
             </div>
           </template>
           <template #footer>
@@ -61,6 +65,7 @@ import Tag from 'primevue/tag'
 import { resourcesService } from '@/services/resources.service'
 import { useAuthStore } from '@/stores/auth'
 import { formatDate, statusSeverity } from '@/utils/format'
+import { statusLabel, resourceTypeLabel } from '@/utils/labels'
 import { errorMessage } from '@/utils/errors'
 
 const auth = useAuthStore()
@@ -98,7 +103,7 @@ function confirmDelete(resource) {
         items.value = items.value.filter((r) => r.id !== resource.id)
         toast.add({ severity: 'success', summary: 'Recurso eliminado', life: 3000 })
       } catch (e) {
-        toast.add({ severity: 'error', summary: 'Error', detail: errorMessage(e, 'No se pudo eliminar'), life: 3000 })
+        toast.add({ severity: 'error', summary: 'Error', detail: errorMessage(e, 'No se pudo eliminar.'), life: 3000 })
       }
     },
   })

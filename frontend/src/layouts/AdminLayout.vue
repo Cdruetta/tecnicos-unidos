@@ -28,12 +28,11 @@ import { RouterView, RouterLink } from 'vue-router'
 import AppHeader from '@/components/common/AppHeader.vue'
 
 const menu = [
-  { name: 'admin-dashboard', label: 'Dashboard', icon: 'pi pi-chart-line' },
+  { name: 'admin-dashboard', label: 'Resumen', icon: 'pi pi-chart-line' },
   { name: 'admin-users', label: 'Usuarios', icon: 'pi pi-users' },
   { name: 'admin-resources', label: 'Recursos', icon: 'pi pi-folder-open' },
   { name: 'admin-categories', label: 'Categorías', icon: 'pi pi-tags' },
   { name: 'admin-tags', label: 'Etiquetas', icon: 'pi pi-tag' },
-  { name: 'admin-statistics', label: 'Estadísticas', icon: 'pi pi-chart-bar' },
   { name: 'admin-audit', label: 'Auditoría', icon: 'pi pi-history' },
 ]
 </script>

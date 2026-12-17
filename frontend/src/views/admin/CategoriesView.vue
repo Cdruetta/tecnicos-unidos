@@ -10,12 +10,10 @@
 
     <div class="tu-card tu-table-card">
       <DataTable :value="categories" :loading="loading">
-        <Column field="id" header="ID" style="width: 70px" />
         <Column field="name" header="Nombre" />
-        <Column field="slug" header="Slug" />
-        <Column field="parent_id" header="Padre" style="width: 120px">
+        <Column field="parent_id" header="Padre" style="width: 160px">
           <template #body="{ data }">
-            {{ data.parent_id ? (categoriesStore.byId(data.parent_id)?.name || data.parent_id) : '—' }}
+            {{ data.parent_id ? (categoriesStore.byId(data.parent_id)?.name || '—') : '—' }}
           </template>
         </Column>
         <Column field="is_active" header="Activa" style="width: 90px">

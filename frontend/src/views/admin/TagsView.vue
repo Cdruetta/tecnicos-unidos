@@ -13,9 +13,7 @@
 
     <div class="tu-card tu-table-card">
       <DataTable :value="tags" :loading="loading">
-        <Column field="id" header="ID" style="width: 70px" />
         <Column field="name" header="Nombre" />
-        <Column field="slug" header="Slug" />
         <Column header="Acciones" style="width: 100px">
           <template #body="{ data }">
             <Button icon="pi pi-trash" size="small" text severity="danger" @click="confirmDelete(data)" />

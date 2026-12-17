@@ -1,14 +1,26 @@
-<template>
+﻿<template>
   <div>
     <h2 class="mt-0 mb-3 text-primary">Ingresar</h2>
     <form @submit.prevent="handleSubmit" class="flex flex-column gap-3">
+      <div v-if="resetSuccess" class="tu-alert tu-alert--success">
+        Tu contraseña se actualizó correctamente. Ya podés iniciar sesión.
+      </div>
+
       <div>
-        <label class="tu-label">Email</label>
-        <InputText v-model="email" type="email" class="w-full" required autofocus />
+        <label class="tu-label" for="login-email">Email</label>
+        <InputText id="login-email" v-model="email" type="email" class="w-full" required autofocus />
       </div>
       <div>
-        <label class="tu-label">Contraseña</label>
-        <Password v-model="password" class="w-full" inputClass="w-full" toggleMask :feedback="false" required />
+        <label class="tu-label" for="login-password">Contraseña</label>
+        <Password
+          id="login-password"
+          v-model="password"
+          class="w-full"
+          inputClass="w-full"
+          toggleMask
+          :feedback="false"
+          required
+        />
       </div>
 
       <div v-if="error" class="tu-alert tu-alert--error">
@@ -28,7 +40,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useRouter, useRoute, RouterLink } from 'vue-router'
 import InputText from 'primevue/inputtext'
 import Password from 'primevue/password'
@@ -44,6 +56,7 @@ const email = ref('')
 const password = ref('')
 const loading = ref(false)
 const error = ref('')
+const resetSuccess = computed(() => route.query.reset === 'success')
 
 async function handleSubmit() {
   loading.value = true
@@ -54,8 +67,8 @@ async function handleSubmit() {
     router.push(redirect)
   } catch (e) {
     const detail = errorMessage(e, 'No se pudo iniciar sesión.')
-    if (detail === 'Credenciales inválidas') error.value = 'Email o contraseña incorrectos.'
-    else if (detail === 'Cuenta bloqueada temporalmente') error.value = 'Cuenta bloqueada temporalmente. Probá más tarde.'
+    if (detail === 'Credenciales inválidas') error.value = 'El email o la contraseña son incorrectos.'
+    else if (detail === 'Cuenta bloqueada temporalmente') error.value = 'Tu cuenta está bloqueada temporalmente. Probá más tarde.'
     else error.value = detail || 'No se pudo iniciar sesión.'
   } finally {
     loading.value = false

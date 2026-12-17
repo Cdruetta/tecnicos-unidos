@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <header class="app-header">
     <div class="tu-container flex align-items-center justify-content-between py-3 gap-3">
       <RouterLink to="/" class="no-underline flex align-items-center gap-2">
@@ -16,6 +16,15 @@
       </nav>
 
       <div class="flex align-items-center gap-2">
+        <Button
+          :icon="isDark ? 'pi pi-sun' : 'pi pi-moon'"
+          :aria-label="isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
+          :title="isDark ? 'Modo claro' : 'Modo oscuro'"
+          severity="secondary"
+          text
+          class="tu-theme-toggle"
+          @click="onToggleTheme"
+        />
         <template v-if="auth.isAuthenticated">
           <Button
             icon="pi pi-user"
@@ -45,12 +54,19 @@
 </template>
 
 <script setup>
+import { ref } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import Button from 'primevue/button'
 import { useAuthStore } from '@/stores/auth'
+import { currentTheme, toggleTheme } from '@/utils/theme'
 
 const auth = useAuthStore()
 const router = useRouter()
+const isDark = ref(currentTheme() === 'dark')
+
+function onToggleTheme() {
+  isDark.value = toggleTheme() === 'dark'
+}
 
 async function handleLogout() {
   await auth.logout()

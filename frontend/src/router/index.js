@@ -27,6 +27,12 @@ const routes = [
     component: () => import('@/views/auth/ForgotPasswordView.vue'),
     meta: { layout: 'auth', guestOnly: true },
   },
+  {
+    path: '/reset-password',
+    name: 'reset-password',
+    component: () => import('@/views/auth/ResetPasswordView.vue'),
+    meta: { layout: 'auth', guestOnly: true },
+  },
 
   // ---------- Biblioteca ----------
   {
@@ -80,13 +86,13 @@ const routes = [
     component: () => import('@/layouts/AdminLayout.vue'),
     meta: { requiresAuth: true, requiresAdmin: true },
     children: [
-      { path: '', redirect: { name: 'admin-dashboard' } },
       {
-        path: 'dashboard',
+        path: '',
         name: 'admin-dashboard',
         component: () => import('@/views/admin/DashboardView.vue'),
-        meta: { title: 'Dashboard' },
+        meta: { title: 'Resumen' },
       },
+      { path: 'dashboard', redirect: { name: 'admin-dashboard' } },
       {
         path: 'users',
         name: 'admin-users',
@@ -111,12 +117,7 @@ const routes = [
         component: () => import('@/views/admin/TagsView.vue'),
         meta: { title: 'Etiquetas' },
       },
-      {
-        path: 'statistics',
-        name: 'admin-statistics',
-        component: () => import('@/views/admin/StatisticsView.vue'),
-        meta: { title: 'Estadísticas' },
-      },
+      { path: 'statistics', redirect: { name: 'admin-dashboard' } },
       {
         path: 'audit',
         name: 'admin-audit',

@@ -1,14 +1,14 @@
-<template>
+﻿<template>
   <div class="tu-container py-4">
     <div class="tu-page-header">
       <h1 class="tu-page-title">Biblioteca</h1>
-      <p class="tu-page-subtitle">Explorá todos los recursos compartidos por la comunidad</p>
+      <p class="tu-page-subtitle">Explorá los recursos compartidos por la comunidad.</p>
     </div>
 
     <ResourceFilters :initial="filters" @apply="onApply" />
 
     <div class="mt-4">
-      <div class="flex align-items-center justify-content-between mb-3">
+      <div class="flex align-items-center justify-content-between mb-3 gap-2 flex-wrap">
         <span class="text-color-secondary text-sm">
           <strong>{{ store.total }}</strong> recursos encontrados
         </span>
@@ -23,13 +23,20 @@
       <div v-else-if="!store.items.length" class="tu-empty">
         No se encontraron recursos con los filtros aplicados.
       </div>
-      <div v-else class="grid">
-        <div v-for="r in store.items" :key="r.id" class="col-12 md:col-6 lg:col-3">
-          <ResourceCard :resource="r" />
+      <div v-else class="tu-resource-list" role="list" aria-label="Recursos">
+        <div class="tu-resource-row tu-resource-row-head" aria-hidden="true">
+          <span>Tipo</span>
+          <span>Título</span>
+          <span>Categoría</span>
+          <span>Versión</span>
+          <span>Tamaño</span>
+          <span>Descargas</span>
+          <span>Fecha</span>
         </div>
+        <ResourceRow v-for="r in store.items" :key="r.id" :resource="r" />
       </div>
 
-      <div v-if="store.pages > 1" class="flex justify-content-center mt-5">
+      <div v-if="store.pages > 1" class="flex justify-content-center mt-4">
         <Paginator
           :rows="store.pageSize"
           :totalRecords="store.total"
@@ -48,7 +55,7 @@ import { useRoute, useRouter } from 'vue-router'
 import Button from 'primevue/button'
 import Paginator from 'primevue/paginator'
 import ResourceFilters from '@/components/resources/ResourceFilters.vue'
-import ResourceCard from '@/components/resources/ResourceCard.vue'
+import ResourceRow from '@/components/resources/ResourceRow.vue'
 import { useResourcesStore } from '@/stores/resources'
 import { useAuthStore } from '@/stores/auth'
 

@@ -11,12 +11,14 @@
     <div class="tu-card tu-table-card">
       <DataTable :value="users" :loading="loading" paginator :rows="20" :totalRecords="total"
                  :lazy="true" :first="first" @page="onPage">
-        <Column field="id" header="ID" style="width: 70px" />
         <Column field="username" header="Usuario" />
+        <Column field="name" header="Nombre">
+          <template #body="{ data }">{{ displayName(data) }}</template>
+        </Column>
         <Column field="email" header="Email" />
-        <Column field="role" header="Rol" style="width: 100px">
+        <Column field="role" header="Rol" style="width: 130px">
           <template #body="{ data }">
-            <Tag :value="data.role" :severity="data.role === 'ADMIN' ? 'danger' : 'info'" />
+            <Tag :value="roleLabel(data.role)" :severity="data.role === 'ADMIN' ? 'danger' : 'info'" />
           </template>
         </Column>
         <Column field="is_active" header="Activo" style="width: 100px">
@@ -70,7 +72,7 @@
         </div>
         <div>
           <label class="tu-label">Rol</label>
-          <Select v-model="form.role" :options="['USER', 'ADMIN']" class="w-full" />
+          <Select v-model="form.role" :options="roleOptions" optionLabel="label" optionValue="value" class="w-full" />
         </div>
       </div>
       <template #footer>
@@ -109,9 +111,16 @@ import InputText from 'primevue/inputtext'
 import Password from 'primevue/password'
 import Select from 'primevue/select'
 import { adminService } from '@/services/admin.service'
+import { roleLabel } from '@/utils/labels'
 import { errorMessage } from '@/utils/errors'
 
 const confirm = useConfirm()
+
+const roleOptions = ['ADMIN', 'USER'].map((value) => ({ label: roleLabel(value), value }))
+
+function displayName(user) {
+  return [user.first_name, user.last_name].filter(Boolean).join(' ') || user.username
+}
 const toast = useToast()
 
 const users = ref([])

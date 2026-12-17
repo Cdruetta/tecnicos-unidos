@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="tu-container py-4">
     <div class="tu-page-header">
       <h1 class="tu-page-title">Subir recurso</h1>
@@ -9,47 +9,50 @@
       <form @submit.prevent="handleSubmit" class="flex flex-column gap-3">
         <div class="grid">
           <div class="col-12 md:col-8">
-            <label class="tu-label">Título *</label>
-            <InputText v-model="form.title" class="w-full" required />
+            <label class="tu-label" for="resource-title">Título *</label>
+            <InputText id="resource-title" v-model="form.title" class="w-full" required />
           </div>
           <div class="col-12 md:col-4">
-            <label class="tu-label">Versión</label>
-            <InputText v-model="form.version" class="w-full" placeholder="1.0" />
+            <label class="tu-label" for="resource-version">Versión</label>
+            <InputText id="resource-version" v-model="form.version" class="w-full" placeholder="1.0" />
           </div>
         </div>
 
         <div>
-          <label class="tu-label">Descripción *</label>
-          <Textarea v-model="form.description" class="w-full" rows="4" required />
+          <label class="tu-label" for="resource-description">Descripción *</label>
+          <Textarea id="resource-description" v-model="form.description" class="w-full" rows="4" required />
         </div>
 
         <div class="grid">
           <div class="col-12 md:col-4">
-            <label class="tu-label">Tipo de recurso *</label>
+            <label class="tu-label" for="resource-type">Tipo de recurso *</label>
             <Select
+              id="resource-type"
               v-model="form.resource_type"
               :options="resourceTypes"
-              placeholder="Seleccioná…"
+              placeholder="Seleccioná una opción"
               class="w-full"
               required
             />
           </div>
           <div class="col-12 md:col-4">
-            <label class="tu-label">Categoría *</label>
+            <label class="tu-label" for="resource-category">Categoría *</label>
             <Select
+              id="resource-category"
               v-model="form.category_id"
               :options="categoriesStore.topLevel()"
               optionLabel="name"
               optionValue="id"
-              placeholder="Seleccioná…"
+              placeholder="Seleccioná una opción"
               class="w-full"
               required
               @change="form.subcategory_id = null"
             />
           </div>
           <div class="col-12 md:col-4">
-            <label class="tu-label">Subcategoría</label>
+            <label class="tu-label" for="resource-subcategory">Subcategoría</label>
             <Select
+              id="resource-subcategory"
               v-model="form.subcategory_id"
               :options="subcategories"
               optionLabel="name"
@@ -63,8 +66,8 @@
         </div>
 
         <div>
-          <label class="tu-label">Etiquetas (separadas por coma)</label>
-          <InputText v-model="form.tag_names" class="w-full" placeholder="Windows 11, driver, asus" />
+          <label class="tu-label" for="resource-tags">Etiquetas (separadas por coma)</label>
+          <InputText id="resource-tags" v-model="form.tag_names" class="w-full" placeholder="Windows 11, driver, asus" />
         </div>
 
         <div>
@@ -74,6 +77,8 @@
             :auto="false"
             :fileLimit="1"
             :maxFileSize="2147483648"
+            :showUploadButton="false"
+            :showCancelButton="false"
             chooseLabel="Seleccionar archivo"
             @select="onFileSelect"
             @clear="onFileClear"
@@ -177,7 +182,7 @@ async function handleSubmit() {
     const resource = await resourcesStore.upload(fd, (ev) => {
       if (ev.total) uploadProgress.value = Math.round((ev.loaded * 100) / ev.total)
     })
-    toast.add({ severity: 'success', summary: 'Recurso subido', detail: 'Se está analizando con ClamAV', life: 4000 })
+    toast.add({ severity: 'success', summary: 'Recurso subido', detail: 'El archivo quedó en análisis con ClamAV.', life: 4000 })
     router.push({ name: 'resource-detail', params: { id: resource.id } })
   } catch (e) {
     error.value = errorMessage(e, 'No se pudo subir el recurso.')

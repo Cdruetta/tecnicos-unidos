@@ -1,21 +1,21 @@
-<template>
+﻿<template>
   <div>
     <div>
       <h1 class="tu-page-title">Auditoría</h1>
-      <p class="tu-page-subtitle">Registro de acciones de los usuarios</p>
+      <p class="tu-page-subtitle">Registro de acciones de los usuarios.</p>
     </div>
 
     <div class="tu-card tu-table-card">
       <DataTable :value="items" :loading="loading" paginator :rows="50" :totalRecords="total"
                  :lazy="true" :first="first" @page="onPage">
-        <Column field="id" header="ID" style="width: 80px" />
         <Column field="created_at" header="Fecha" style="width: 180px">
           <template #body="{ data }">{{ formatDateTime(data.created_at) }}</template>
         </Column>
-        <Column field="user_id" header="Usuario" style="width: 100px" />
+        <Column field="username" header="Usuario" style="width: 180px">
+          <template #body="{ data }">{{ data.username || '—' }}</template>
+        </Column>
         <Column field="action" header="Acción" />
-        <Column field="entity_type" header="Entidad" style="width: 120px" />
-        <Column field="entity_id" header="ID Entidad" style="width: 100px" />
+        <Column field="entity_type" header="Entidad" style="width: 140px" />
         <Column field="ip_address" header="IP" style="width: 140px" />
       </DataTable>
     </div>

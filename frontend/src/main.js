@@ -7,10 +7,13 @@ import ConfirmationService from 'primevue/confirmationservice'
 
 import App from './App.vue'
 import router from './router'
+import { initTheme } from './utils/theme'
 
 import 'primeflex/primeflex.css'
 import 'primeicons/primeicons.css'
 import './assets/styles/main.css'
+
+initTheme()
 
 const app = createApp(App)
 

@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="tu-container py-4">
     <div v-if="loading" class="tu-empty">Cargando…</div>
     <div v-else-if="error" class="tu-alert tu-alert--error">{{ error }}</div>
@@ -10,29 +10,29 @@
       <div class="grid">
         <div class="col-12 lg:col-8">
           <div class="tu-card">
-            <div class="flex align-items-start justify-content-between mb-3">
+            <div class="flex align-items-start justify-content-between mb-3 gap-3">
               <div>
                 <h1 class="mt-0 mb-1">{{ resource.title }}</h1>
-                <div class="flex align-items-center gap-2 text-color-secondary text-sm">
-                  <span><i class="pi pi-tag mr-1"></i>{{ resource.resource_type }}</span>
+                <div class="flex align-items-center gap-2 text-color-secondary text-sm flex-wrap">
+                  <span><i class="pi pi-tag mr-1"></i>{{ resourceTypeLabel(resource.resource_type) }}</span>
                   <span>·</span>
-                  <span>v{{ resource.version || '1.0' }}</span>
+                  <span class="mono">v{{ resource.version || '1.0' }}</span>
                   <span>·</span>
-                  <span><i class="pi pi-download mr-1"></i>{{ resource.download_count }}</span>
+                  <span><i class="pi pi-download mr-1"></i><span class="mono">{{ resource.download_count }}</span></span>
                 </div>
               </div>
-              <Tag :value="resource.status" :severity="statusSeverity(resource.status)" />
+              <Tag v-if="canEdit" :value="statusLabel(resource.status)" :severity="statusSeverity(resource.status)" />
             </div>
 
             <div class="tu-info-panel p-3 mb-3">
               <div class="flex align-items-center gap-2 mb-2">
-                <i class="pi pi-file text-primary"></i>
-                <strong>{{ resource.original_filename }}</strong>
+                <i class="pi pi-file"></i>
+                <strong class="mono">{{ resource.original_filename }}</strong>
               </div>
               <div class="flex flex-wrap gap-3 text-sm text-color-secondary">
-                <span><i class="pi pi-tag mr-1"></i>{{ resource.extension?.toUpperCase() || '—' }}</span>
-                <span><i class="pi pi-database mr-1"></i>{{ formatSize(resource.size_bytes) }}</span>
-                <span><i class="pi pi-calendar mr-1"></i>{{ formatDateTime(resource.published_at || resource.created_at) }}</span>
+                <span><i class="pi pi-tag mr-1"></i><span class="mono">{{ resource.extension?.toUpperCase() || '-' }}</span></span>
+                <span><i class="pi pi-database mr-1"></i><span class="mono">{{ formatSize(resource.size_bytes) }}</span></span>
+                <span><i class="pi pi-calendar mr-1"></i><span class="mono">{{ formatDateTime(resource.published_at || resource.created_at) }}</span></span>
               </div>
             </div>
 
@@ -50,32 +50,45 @@
 
         <div class="col-12 lg:col-4">
           <div class="tu-card">
-            <h3 class="mt-0">Descargar</h3>
-            <p class="text-color-secondary text-sm">
-              Este recurso fue escaneado con ClamAV antes de publicarse.
+            <h3 class="mt-0">Descarga</h3>
+
+            <template v-if="resource.status === 'PUBLICADO'">
+              <p class="text-color-secondary text-sm">
+                Este recurso fue analizado con ClamAV y está publicado.
+              </p>
+              <Button
+                v-if="auth.isAuthenticated"
+                label="Descargar"
+                icon="pi pi-download"
+                class="w-full"
+                :loading="downloading"
+                @click="handleDownload"
+              />
+              <Button
+                v-else
+                label="Ingresá para descargar"
+                icon="pi pi-sign-in"
+                class="w-full"
+                @click="$router.push({ name: 'login', query: { redirect: $route.fullPath } })"
+              />
+            </template>
+
+            <p v-else class="text-color-secondary text-sm mb-0">
+              La descarga va a estar disponible cuando el recurso termine el análisis con ClamAV y quede publicado.
             </p>
-            <Button
-              v-if="auth.isAuthenticated"
-              label="Descargar"
-              icon="pi pi-download"
-              class="w-full"
-              :loading="downloading"
-              @click="handleDownload"
-            />
-            <Button
-              v-else
-              label="Ingresá para descargar"
-              icon="pi pi-sign-in"
-              class="w-full"
-              @click="$router.push({ name: 'login', query: { redirect: $route.fullPath } })"
-            />
 
             <Divider />
             <h4 class="mt-0 mb-2">Información</h4>
-            <div class="text-sm flex flex-column gap-1">
-              <div><strong>Autor:</strong> {{ resource.user_id }}</div>
-              <div><strong>Versión:</strong> {{ resource.version || '1.0' }}</div>
-              <div><strong>MIME:</strong> {{ resource.mime_type }}</div>
+            <div class="text-sm flex flex-column gap-2">
+              <div><strong>Tipo:</strong> {{ resourceTypeLabel(resource.resource_type) }}</div>
+              <div v-if="resource.category_name"><strong>Categoría:</strong> {{ resource.category_name }}</div>
+              <div v-if="resource.author_username"><strong>Autor:</strong> {{ resource.author_username }}</div>
+              <div><strong>Versión:</strong> <span class="mono">{{ resource.version || '1.0' }}</span></div>
+              <div><strong>Tamaño:</strong> <span class="mono">{{ formatSize(resource.size_bytes) }}</span></div>
+              <div v-if="resource.checksum_sha256" class="min-w-0">
+                <strong>SHA-256:</strong>
+                <div class="mono mt-1" style="overflow-wrap: anywhere;">{{ resource.checksum_sha256 }}</div>
+              </div>
             </div>
 
             <Divider />
@@ -116,6 +129,7 @@ import { useToast } from 'primevue/usetoast'
 import { resourcesService } from '@/services/resources.service'
 import { useAuthStore } from '@/stores/auth'
 import { formatSize, formatDateTime, statusSeverity } from '@/utils/format'
+import { statusLabel, resourceTypeLabel } from '@/utils/labels'
 import { errorMessage } from '@/utils/errors'
 
 const route = useRoute()
@@ -149,20 +163,17 @@ async function load() {
 async function handleDownload() {
   downloading.value = true
   try {
-    const response = await resourcesService.download(resource.value.id)
-    const blob = new Blob([response.data])
-    const url = window.URL.createObjectURL(blob)
+    const url = await resourcesService.downloadUrl(resource.value.id)
     const a = document.createElement('a')
     a.href = url
     a.download = resource.value.original_filename
     document.body.appendChild(a)
     a.click()
     a.remove()
-    window.URL.revokeObjectURL(url)
     resource.value.download_count++
     toast.add({ severity: 'success', summary: 'Descarga iniciada', life: 3000 })
   } catch (e) {
-    toast.add({ severity: 'error', summary: 'Error', detail: 'No se pudo descargar el archivo', life: 3000 })
+    toast.add({ severity: 'error', summary: 'Error', detail: 'No se pudo descargar el archivo.', life: 3000 })
   } finally {
     downloading.value = false
   }
@@ -182,7 +193,7 @@ function confirmDelete() {
         toast.add({ severity: 'success', summary: 'Recurso eliminado', life: 3000 })
         router.push('/library')
       } catch (e) {
-        toast.add({ severity: 'error', summary: 'Error', detail: errorMessage(e, 'No se pudo eliminar'), life: 3000 })
+        toast.add({ severity: 'error', summary: 'Error', detail: errorMessage(e, 'No se pudo eliminar.'), life: 3000 })
       }
     },
   })
