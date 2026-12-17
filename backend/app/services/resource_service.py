@@ -133,7 +133,11 @@ def list_resources(
     status: str | None = "PUBLICADO",
     sort: str = "-created_at",
 ):
-    q = db.query(Resource).options(joinedload(Resource.tags), joinedload(Resource.user))
+    q = db.query(Resource).options(
+        joinedload(Resource.tags),
+        joinedload(Resource.user),
+        joinedload(Resource.category),
+    )
     if status:
         q = q.filter(Resource.status == status)
     if search:
@@ -167,7 +171,11 @@ def list_resources(
 def get_resource(db: Session, resource_id: int) -> Resource:
     r = (
         db.query(Resource)
-        .options(joinedload(Resource.tags), joinedload(Resource.user))
+        .options(
+            joinedload(Resource.tags),
+            joinedload(Resource.user),
+            joinedload(Resource.category),
+        )
         .filter(Resource.id == resource_id)
         .first()
     )

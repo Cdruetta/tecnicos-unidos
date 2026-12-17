@@ -62,8 +62,11 @@ def my_downloads(user: CurrentUser, db: DbSession, page: int = 1, page_size: int
     return {
         "items": [
             {
-                "id": d.id, "resource_id": d.resource_id,
-                "downloaded_at": d.downloaded_at.isoformat(), "result": d.result,
+                "id": d.id,
+                "resource_id": d.resource_id,
+                "resource_title": d.resource.title if getattr(d, "resource", None) else None,
+                "downloaded_at": d.downloaded_at.isoformat(),
+                "result": d.result,
             }
             for d in items
         ],

@@ -10,12 +10,16 @@ class ResourceOut(BaseModel):
     version: str | None = None
     category_id: int
     subcategory_id: int | None = None
+    category_name: str | None = None
     user_id: int
+    author_username: str | None = None
     original_filename: str
     extension: str
     mime_type: str
     size_bytes: int
+    checksum_sha256: str | None = None
     status: str
+    scan_result: str | None = None
     download_count: int
     created_at: datetime
     published_at: datetime | None = None
@@ -38,6 +42,7 @@ class ResourceUpdate(BaseModel):
 class DownloadOut(BaseModel):
     id: int
     resource_id: int
+    resource_title: str | None = None
     user_id: int | None = None
     downloaded_at: datetime
     result: str

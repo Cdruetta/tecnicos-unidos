@@ -1,4 +1,5 @@
 """Lógica de autenticación."""
+import logging
 import secrets
 from datetime import datetime, timedelta, timezone
 
@@ -17,6 +18,9 @@ from app.models.refresh_token import RefreshToken
 from app.models.role import Role
 from app.models.user import User
 from app.services.audit_service import log_action
+from app.services.email_service import send_password_reset_email
+
+logger = logging.getLogger(__name__)
 
 
 def _get_role(db: Session, name: str) -> Role:
@@ -136,6 +140,10 @@ def request_password_reset(db: Session, email: str) -> str | None:
     user.password_reset_token = hash_refresh_token(token)
     user.password_reset_expires = datetime.now(timezone.utc) + timedelta(hours=1)
     db.commit()
+    try:
+        send_password_reset_email(to=user.email, token=token)
+    except Exception:
+        logger.exception("Failed to send password reset email to user_id=%s", user.id)
     return token
 
 
