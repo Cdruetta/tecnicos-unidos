@@ -10,15 +10,13 @@
         <label class="tu-label">Email</label>
         <InputText v-model="form.email" type="email" class="w-full" required />
       </div>
-      <div class="grid">
-        <div class="col-6">
-          <label class="tu-label">Nombre</label>
-          <InputText v-model="form.first_name" class="w-full" />
-        </div>
-        <div class="col-6">
-          <label class="tu-label">Apellido</label>
-          <InputText v-model="form.last_name" class="w-full" />
-        </div>
+      <div>
+        <label class="tu-label">Nombre</label>
+        <InputText v-model="form.first_name" class="w-full" />
+      </div>
+      <div>
+        <label class="tu-label">Apellido</label>
+        <InputText v-model="form.last_name" class="w-full" />
       </div>
       <div>
         <label class="tu-label">Contraseña</label>

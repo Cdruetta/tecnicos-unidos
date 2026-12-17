@@ -19,11 +19,11 @@
               <InputText v-model="profileForm.email" type="email" class="w-full" />
             </div>
             <div class="grid">
-              <div class="col-6">
+              <div class="col-12 md:col-6">
                 <label class="tu-label">Nombre</label>
                 <InputText v-model="profileForm.first_name" class="w-full" />
               </div>
-              <div class="col-6">
+              <div class="col-12 md:col-6">
                 <label class="tu-label">Apellido</label>
                 <InputText v-model="profileForm.last_name" class="w-full" />
               </div>

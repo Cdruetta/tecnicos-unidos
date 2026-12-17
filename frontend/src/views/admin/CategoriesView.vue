@@ -45,12 +45,12 @@
           <Textarea v-model="form.description" class="w-full" rows="2" />
         </div>
         <div class="grid">
-          <div class="col-6">
+          <div class="col-12 md:col-6">
             <label class="tu-label">Padre</label>
             <Select v-model="form.parent_id" :options="parentOptions" optionLabel="name" optionValue="id"
                     placeholder="Ninguno" showClear class="w-full" />
           </div>
-          <div class="col-6">
+          <div class="col-12 md:col-6">
             <label class="tu-label">Orden</label>
             <InputNumber v-model="form.sort_order" class="w-full" />
           </div>

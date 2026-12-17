@@ -59,11 +59,11 @@
           <Password v-model="form.password" class="w-full" inputClass="w-full" toggleMask :feedback="false" />
         </div>
         <div class="grid">
-          <div class="col-6">
+          <div class="col-12 md:col-6">
             <label class="tu-label">Nombre</label>
             <InputText v-model="form.first_name" class="w-full" />
           </div>
-          <div class="col-6">
+          <div class="col-12 md:col-6">
             <label class="tu-label">Apellido</label>
             <InputText v-model="form.last_name" class="w-full" />
           </div>
