@@ -709,6 +709,8 @@ samp {
 .tu-table-card .p-datatable-tbody > tr > td {
   padding: 0.75rem 1rem;
   border-bottom: 1px solid var(--tu-border);
+  white-space: normal;
+  word-break: break-word;
 }
 
 .tu-table-card .p-datatable-tbody > tr:hover {
