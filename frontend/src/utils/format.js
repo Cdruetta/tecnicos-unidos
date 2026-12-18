@@ -15,6 +15,12 @@ export function formatSize(bytes) {
   return `${value.toFixed(unit === 0 ? 0 : 1)} ${units[unit]}`
 }
 
+/** Precio en pesos argentinos: $ 50.000. Las reglas sin precio muestran '—'. */
+export function formatPrice(value) {
+  if (value === null || value === undefined) return '—'
+  return `$ ${new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 0 }).format(value)}`
+}
+
 /** Fecha corta (dd/mm/aaaa). */
 export function formatDate(iso) {
   if (!iso) return ''
