@@ -246,21 +246,24 @@ samp {
   color: var(--tu-text);
 }
 
-.home-category-select {
-  max-width: 320px;
+.home-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
 }
 
-.home-category-select .p-select {
+.home-filter-field {
+  min-width: 0;
+}
+
+.home-filter-field .p-select {
   width: 100%;
 }
 
-.home-section-select {
-  flex: 0 0 auto;
-  width: 190px;
-}
-
-.home-section-select .p-select {
-  width: 100%;
+@media (max-width: 767px) {
+  .home-filters {
+    grid-template-columns: 1fr;
+  }
 }
 
 .tu-card {
