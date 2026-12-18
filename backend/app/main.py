@@ -10,7 +10,7 @@ from app.core.config import settings
 from app.core.rate_limit import limiter
 from app.core.storage import ensure_dirs
 from app.api.v1 import (
-    admin, auth, categories, profile, resources, statistics, tags, users,
+    admin, auth, categories, pricing, profile, resources, statistics, tags, users,
 )
 
 
@@ -42,7 +42,9 @@ app.include_router(users.router, prefix=API_PREFIX)
 app.include_router(categories.router, prefix=API_PREFIX)
 app.include_router(tags.router, prefix=API_PREFIX)
 app.include_router(resources.router, prefix=API_PREFIX)
+app.include_router(pricing.router, prefix=API_PREFIX)
 app.include_router(admin.router, prefix=API_PREFIX)
+app.include_router(pricing.admin_router, prefix=API_PREFIX)
 app.include_router(statistics.router, prefix=API_PREFIX)
 
 
