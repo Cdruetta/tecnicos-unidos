@@ -33,7 +33,12 @@
                 <tr v-if="item.price !== null">
                   <td>
                     <span>{{ item.name }}</span>
-                    <small v-if="item.note" class="tu-pricing-item-note">{{ item.note }}</small>
+                    <template v-if="item.note">
+                      <i class="pi pi-info-circle tu-pricing-note" title="{{ item.note }}" aria-label="Ver nota"></i>
+                    </template>
+                    <template v-else>
+                      <span class="tu-muted" aria-hidden="true">—</span>
+                    </template>
                   </td>
                   <td class="tu-pricing-price">{{ formatPrice(item.price) }}</td>
                 </tr>

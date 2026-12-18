@@ -35,7 +35,8 @@
         </Column>
         <Column field="note" header="Nota" style="min-width: 240px">
           <template #body="{ data }">
-            <span class="tu-muted">{{ data.note || '—' }}</span>
+            <span v-if="data.note" class="tu-pricing-note" title="{{ data.note }}" aria-label="Ver nota"></span>
+            <span v-else class="tu-muted" aria-hidden="true">—</span>
           </template>
         </Column>
         <Column header="Activa" style="width: 90px">
