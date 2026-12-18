@@ -54,7 +54,23 @@
       <section class="tu-section">
         <div class="tu-section-header">
           <h2 class="tu-section-title">Últimos recursos</h2>
-          <RouterLink to="/library" class="text-sm font-medium">Ver todos</RouterLink>
+          <div class="flex align-items-center gap-2 flex-wrap">
+            <Select
+              v-model="latestSort"
+              :options="latestSortOptions"
+              optionLabel="label"
+              optionValue="value"
+              aria-label="Ordenar últimos recursos"
+              class="home-section-select"
+              @change="loadLatest"
+            />
+            <RouterLink
+              :to="{ path: '/library', query: latestSort === '-created_at' ? {} : { sort: latestSort } }"
+              class="text-sm font-medium"
+            >
+              Ver todos
+            </RouterLink>
+          </div>
         </div>
         <div v-if="loadingLatest" class="tu-empty">Cargando…</div>
         <div v-else-if="!latest.length" class="tu-empty">Todavía no hay recursos publicados.</div>
@@ -75,7 +91,23 @@
       <section class="tu-section">
         <div class="tu-section-header">
           <h2 class="tu-section-title">Más descargados</h2>
-          <RouterLink :to="{ path: '/library', query: { sort: '-download_count' } }" class="text-sm font-medium">Ver todos</RouterLink>
+          <div class="flex align-items-center gap-2 flex-wrap">
+            <Select
+              v-model="popularSort"
+              :options="popularSortOptions"
+              optionLabel="label"
+              optionValue="value"
+              aria-label="Ordenar más descargados"
+              class="home-section-select"
+              @change="loadPopular"
+            />
+            <RouterLink
+              :to="{ path: '/library', query: { sort: popularSort } }"
+              class="text-sm font-medium"
+            >
+              Ver todos
+            </RouterLink>
+          </div>
         </div>
         <div v-if="loadingPopular" class="tu-empty">Cargando…</div>
         <div v-else-if="!popular.length" class="tu-empty">Todavía no hay descargas.</div>
@@ -118,6 +150,21 @@ const latest = ref([])
 const popular = ref([])
 const loadingLatest = ref(true)
 const loadingPopular = ref(true)
+const latestSort = ref('-created_at')
+const popularSort = ref('-download_count')
+
+const latestSortOptions = [
+  { label: 'Más recientes', value: '-created_at' },
+  { label: 'Más antiguos', value: 'created_at' },
+  { label: 'Título A-Z', value: 'title' },
+  { label: 'Título Z-A', value: '-title' },
+]
+
+const popularSortOptions = [
+  { label: 'Más descargados', value: '-download_count' },
+  { label: 'Menos descargados', value: 'download_count' },
+  { label: 'Más recientes', value: '-created_at' },
+]
 
 function search() {
   const searchValue = searchText.value.trim()
@@ -129,6 +176,30 @@ function goToCategory(event) {
   router.push({ name: 'library', query: id ? { category_id: id } : {} })
 }
 
+async function loadLatest() {
+  loadingLatest.value = true
+  try {
+    const data = await resourcesService.list({ page: 1, page_size: 4, sort: latestSort.value })
+    latest.value = data.items || []
+  } catch (e) {
+    // Sin recursos recientes se muestra el estado vacío.
+  } finally {
+    loadingLatest.value = false
+  }
+}
+
+async function loadPopular() {
+  loadingPopular.value = true
+  try {
+    const data = await resourcesService.list({ page: 1, page_size: 4, sort: popularSort.value })
+    popular.value = data.items || []
+  } catch (e) {
+    // Sin recursos populares se muestra el estado vacío.
+  } finally {
+    loadingPopular.value = false
+  }
+}
+
 onMounted(async () => {
   try {
     categories.value = await categoriesStore.fetchCategories()
@@ -136,22 +207,6 @@ onMounted(async () => {
     // El listado de categorías es opcional en la portada.
   }
 
-  try {
-    const data = await resourcesService.list({ page: 1, page_size: 4, sort: '-created_at' })
-    latest.value = data.items || []
-  } catch (e) {
-    // Sin recursos recientes se muestra el estado vacío.
-  } finally {
-    loadingLatest.value = false
-  }
-
-  try {
-    const data = await resourcesService.list({ page: 1, page_size: 4, sort: '-download_count' })
-    popular.value = data.items || []
-  } catch (e) {
-    // Sin recursos populares se muestra el estado vacío.
-  } finally {
-    loadingPopular.value = false
-  }
+  await Promise.all([loadLatest(), loadPopular()])
 })
 </script>
