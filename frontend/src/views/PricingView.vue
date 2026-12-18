@@ -30,26 +30,26 @@
             </thead>
             <tbody>
               <template v-for="item in group.items" :key="item.id">
-                <tr v-if="item.price !== null">
+                <tr v-if="item.price !== null" :class="expanded.has(item.id) ? 'expanded-row' : ''">
                   <td>
-                    <span>{{ item.name }}</span>
-                    <template v-if="item.note">
-                      <i class="pi pi-info-circle tu-pricing-note" title="{{ item.note }}" aria-label="Ver nota"></i>
-                    </template>
-                    <template v-else>
-                      <span class="tu-muted" aria-hidden="true">—</span>
-                    </template>
+                    <span>
+                      <i
+                        class="pi"
+                        :class="expanded.has(item.id) ? 'pi-chevron-up' : 'pi-chevron-down'"
+                        @click="expanded.has(item.id) ? expanded.delete(item.id) : expanded.add(item.id)"
+                        aria-label="Ver más"
+                        style="margin-left: 0.5rem; cursor: pointer; font-size: 0.8rem; color: var(--tu-primary)"
+                      />
+                      {{ item.name }}
+                    </span>
                   </td>
                   <td class="tu-pricing-price">{{ formatPrice(item.price) }}</td>
                 </tr>
-                <tr v-else class="tu-pricing-rule-row">
+                <tr v-if="expanded.has(item.id)" class="expanded-detail">
                   <td colspan="2">
-                    <div class="tu-pricing-note">
-                      <i class="pi pi-info-circle" aria-hidden="true"></i>
-                      <div>
-                        <strong>{{ item.name }}</strong>
-                        <span v-if="item.note">{{ item.note }}</span>
-                      </div>
+                    <div class="tu-empty" style="background: var(--tu-surface); border: 1px solid var(--tu-border); border-radius: var(--tu-radius); padding: 0.75rem;">
+                      <p v-if="item.note" class="tu-muted" style="margin: 0; font-size: 0.85rem;">{{ item.note }}</p>
+                      <p v-else class="tu-muted" style="margin: 0;">Sin descripción adicional</p>
                     </div>
                   </td>
                 </tr>
@@ -103,6 +103,8 @@ const groups = computed(() => {
   }
   return result
 })
+
+const expanded = ref(new Set)
 
 onMounted(async () => {
   try {
