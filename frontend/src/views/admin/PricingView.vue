@@ -161,6 +161,29 @@ const selectedId = ref(null)
 
 const pricedCount = computed(() => items.value.filter((i) => i.price !== null).length)
 
+const groups = computed(() =>
+  items.value.reduce((acc, item) => {
+    const key = `${item.section}|${item.subsection || ''}`
+    if (!acc.length || acc[acc.length - 1].key !== key) {
+      acc.push({ key, section: item.section, subsection: item.subsection, items: [] })
+    }
+    acc[acc.length - 1].items.push(item)
+    return acc
+  }, [])
+)
+
+const sectionFirstFlags = computed(() => {
+  const flags = new Array(items.value.length).fill(false)
+  const seenSections = new Set()
+  for (let i = 0; i < items.value.length; i++) {
+    if (!seenSections.has(items.value[i].section)) {
+      seenSections.add(items.value[i].section)
+      flags[i] = true
+    }
+  }
+  return flags
+})
+
 const form = reactive({
   section: 'Otros', subsection: '', name: '', price: null, note: '', sort_order: 0,
   is_active: true,

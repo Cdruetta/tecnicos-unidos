@@ -114,3 +114,87 @@ onMounted(async () => {
   }
 })
 </script>
+
+<style scoped>
+/* Contenedor de la tabla con bordes redondeados y sombra muy leve */
+.tu-pricing-container {
+  border-radius: var(--tu-radius);
+  box-shadow: var(--tu-shadow);
+  overflow: hidden;
+}
+
+/* Encabezado sticky con fondo gris muy claro, texto mayoúscula más chico, gris oscuro, letter-spacing */
+.tu-pricing-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--tu-surface-50);
+  color: var(--tu-text-muted);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--tu-surface-200);
+}
+
+/* Filas con padding vertical compacto, borde inferior sutil y hover */
+.tu-pricing-table tbody tr {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--tu-surface-200);
+}
+
+.tu-pricing-table tbody tr:hover {
+  background: var(--tu-surface-muted);
+}
+
+/* Zebra striping muy suave: filas pares con fondo casi invisible */
+.tu-pricing-table tbody tr:nth-child(2n) {
+  background: var(--tu-surface-50);
+}
+
+/* Columna Precio: alineada a la derecha, font-variant-numeric tabular-nums, peso medio */
+.tu-pricing-table .tu-pricing-price {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: var(--tu-text);
+}
+
+/* Columna Servicio: ancho máximo razonable, wrap prolijo */
+.tu-pricing-table .tu-pricing-service {
+  white-space: normal;
+  word-wrap: break-word;
+  max-width: 350px;
+  font-size: 0.85rem;
+}
+
+/* Columna Nota: texto secundario en gris y más chico; "—" atenuado cuándo esté vacía */
+.tu-pricing-table .tu-pricing-note {
+  color: var(--tu-text-muted);
+  font-size: 0.7rem;
+}
+
+/* Badge "Activa" estilo pill - aunque en vista pública no usamos badge, lo dejamos por si acera */
+.tu-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+.tu-badge-pill--success { background: var(--tu-success-soft); color: var(--tu-success); }
+.tu-badge-pill--secondary { background: var(--tu-surface-muted); color: var(--tu-text-muted); }
+
+/* Responsive: en pantallas chicas, scroll horizontal dentro del contenedor */
+@media (max-width: 768px) {
+  .tu-pricing-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tu-pricing-table thead th,
+  .tu-pricing-table tbody td {
+    min-width: 120px;
+  }
+}
+</style>

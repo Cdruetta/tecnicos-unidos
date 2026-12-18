@@ -709,10 +709,14 @@ samp {
 .tu-table-card .p-datatable-tbody > tr > td {
   padding: 0.75rem 1rem;
   border-bottom: 1px solid var(--tu-border);
+  white-space: normal;
+  word-break: break-word;
 }
 .tu-pricing-price {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: var(--tu-text);
 }
 .tu-pricing-note {
   display: inline-block;
@@ -722,8 +726,16 @@ samp {
   font-size: 0.7rem;
 }
 
-.tu-table-card .p-datatable-tbody > tr:hover {
-  background: var(--tu-surface-muted);
+/* Badge pill estilo uniforme para la columna "Activa" */
+.tu-table-card .p-tag { border-radius: 9999px; padding: 0.2rem 0.4rem; font-size: 0.65rem; }
+.tu-table-card .p-tag.p-tag--success { background: var(--tu-success-soft); color: var(--tu-success); }
+.tu-table-card .p-tag.p-tag--secondary { background: var(--tu-surface-muted); color: var(--tu-text-muted); }
+/* Hover de las acciones de la tabla */
+.tu-table-card .p-datatable .p-button { margin: 0 2px; transition: color .15s ease; }
+.tu-table-card .p-datatable .p-button:hover { color: var(--tu-primary); }
+/* Contenedor responsivo */
+@media (max-width: 768px) {
+  .tu-table-card .p-datatable thead th, .tu-table-card .p-datatable tbody td { min-width: 120px; }
 }
 
 .tu-table-card .p-paginator {
