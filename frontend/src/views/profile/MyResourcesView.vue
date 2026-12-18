@@ -1,71 +1,130 @@
 ﻿<template>
   <div class="tu-container py-4">
     <div class="flex align-items-center justify-content-between mb-4 gap-3 flex-wrap">
-      <div>
+      <div class="tu-page-header">
         <h1 class="tu-page-title">Mis recursos</h1>
         <p class="tu-page-subtitle">Todos los recursos que publicaste.</p>
       </div>
-      <Button label="Subir nuevo" icon="pi pi-upload" @click="$router.push('/upload')" />
+      <Button label="Subir recurso" icon="pi pi-upload" @click="$router.push('/upload')" />
+    </div>
+
+    <div class="library-chips" role="group" aria-label="Filtrar por estado">
+      <button
+        v-for="chip in statusChips"
+        :key="chip.key"
+        type="button"
+        class="library-chip"
+        :class="{ 'is-active': activeStatus === chip.key }"
+        :aria-pressed="activeStatus === chip.key"
+        :title="`Cantidad en la página actual: ${chip.count}`"
+        @click="activeStatus = chip.key"
+      >
+        {{ chip.label }}
+        <span class="library-chip__count">{{ chip.count }}</span>
+      </button>
     </div>
 
     <div v-if="loading" class="tu-empty">Cargando…</div>
+
     <div v-else-if="!items.length" class="tu-empty">
       Todavía no publicaste ningún recurso.
       <div class="mt-3">
         <Button label="Subir mi primer recurso" icon="pi pi-upload" @click="$router.push('/upload')" />
       </div>
     </div>
-    <div v-else class="grid">
-      <div v-for="r in items" :key="r.id" class="col-12 md:col-6 lg:col-4">
-        <Card>
-          <template #title>
-            <RouterLink :to="{ name: 'resource-detail', params: { id: r.id } }"
-                        class="no-underline resource-title">
-              {{ r.title }}
-            </RouterLink>
-          </template>
-          <template #subtitle>
-            <div class="flex align-items-center gap-2 text-sm">
-              <Tag :value="statusLabel(r.status)" :severity="statusSeverity(r.status)" />
-              <span class="text-color-secondary">{{ resourceTypeLabel(r.resource_type) }}</span>
-            </div>
-          </template>
-          <template #content>
-            <div class="flex flex-column gap-2 text-sm text-color-secondary">
-              <div><i class="pi pi-download mr-1"></i><span class="mono">{{ r.download_count }}</span> descargas</div>
-              <div><i class="pi pi-calendar mr-1"></i><span class="mono">{{ formatDate(r.created_at) }}</span></div>
-              <div v-if="r.scan_result && r.status === 'RECHAZADO'" class="tu-alert tu-alert--error">
-                <strong>Motivo del rechazo:</strong>
-                <div class="mt-1">{{ r.scan_result }}</div>
-              </div>
-            </div>
-          </template>
-          <template #footer>
-            <div class="flex gap-2">
-              <Button icon="pi pi-pencil" label="Editar" size="small" outlined
-                      @click="$router.push({ name: 'resource-edit', params: { id: r.id } })" />
-              <Button icon="pi pi-trash" label="Eliminar" size="small" severity="danger" outlined
-                      @click="confirmDelete(r)" />
-            </div>
-          </template>
-        </Card>
+
+    <template v-else>
+      <div class="library-list-head">
+        <strong>{{ total }}</strong> recursos en {{ activeStatusLabel }}
       </div>
-    </div>
+
+      <div v-if="!visibleItems.length" class="tu-empty">
+        No hay recursos con este estado en la página actual.
+      </div>
+
+      <template v-else>
+        <div class="library-list">
+          <div class="library-list-header library-list-header--mine" aria-hidden="true">
+            <span>Archivo</span>
+            <span>Recurso</span>
+            <span>Estado</span>
+            <span>Versión</span>
+            <span>Tamaño</span>
+            <span>Descargas</span>
+            <span>Fecha</span>
+            <span>Acciones</span>
+          </div>
+
+          <ResourceRow
+            v-for="r in visibleItems"
+            :key="r.id"
+            :resource="r"
+            variant="compact"
+            :show-category="false"
+            :show-status="true"
+            :show-actions="true"
+            mine
+          >
+            <template #status>
+              <span class="library-row__status">
+                <Tag :value="statusLabel(r.status)" :severity="statusSeverity(r.status)" />
+              </span>
+            </template>
+
+            <template #title-extra>
+              <span v-if="r.status === 'RECHAZADO' && r.scan_result" class="library-row__reason">
+                Motivo del rechazo: {{ r.scan_result }}
+              </span>
+            </template>
+
+            <template #actions>
+              <span class="library-row__actions">
+                <Button
+                  icon="pi pi-pencil"
+                  size="small"
+                  text
+                  :aria-label="`Editar ${r.title}`"
+                  @click="$router.push({ name: 'resource-edit', params: { id: r.id } })"
+                />
+                <Button
+                  icon="pi pi-trash"
+                  size="small"
+                  outlined
+                  severity="danger"
+                  :aria-label="`Eliminar ${r.title}`"
+                  @click="confirmDelete(r)"
+                />
+              </span>
+            </template>
+          </ResourceRow>
+        </div>
+
+        <div v-if="pages > 1" class="flex justify-content-center mt-4">
+          <Paginator
+            :rows="pageSize"
+            :totalRecords="total"
+            :first="(page - 1) * pageSize"
+            @page="onPage"
+            template="PrevPageLink PageLinks NextPageLink"
+          />
+        </div>
+      </template>
+    </template>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
-import { RouterLink } from 'vue-router'
-import { useConfirm } from 'primevue/useconfirm'
-import { useToast } from 'primevue/usetoast'
-import Card from 'primevue/card'
+import { computed, onMounted, ref } from 'vue'
 import Button from 'primevue/button'
 import Tag from 'primevue/tag'
+import Paginator from 'primevue/paginator'
+import { useConfirm } from 'primevue/useconfirm'
+import { useToast } from 'primevue/usetoast'
+import ResourceRow from '@/components/resources/ResourceRow.vue'
 import { resourcesService } from '@/services/resources.service'
 import { useAuthStore } from '@/stores/auth'
-import { formatDate, statusSeverity } from '@/utils/format'
-import { statusLabel, resourceTypeLabel } from '@/utils/labels'
+import { statusSeverity } from '@/utils/format'
+import { statusLabel } from '@/utils/labels'
 import { errorMessage } from '@/utils/errors'
 
 const auth = useAuthStore()
@@ -74,19 +133,61 @@ const toast = useToast()
 
 const items = ref([])
 const loading = ref(true)
+const page = ref(1)
+const pageSize = 20
+const total = ref(0)
+const pages = ref(0)
+const activeStatus = ref('ALL')
 
-async function load() {
+const STATUS_GROUPS = {
+  PUBLICADO: ['PUBLICADO'],
+  PENDIENTE: ['PENDIENTE', 'EN_ANALISIS'],
+  RECHAZADO: ['RECHAZADO', 'ERROR'],
+}
+
+function countIn(group) {
+  return items.value.filter((r) => group.includes(r.status)).length
+}
+
+const statusChips = computed(() => [
+  { key: 'ALL', label: 'Todos', count: items.value.length },
+  { key: 'PUBLICADO', label: 'Publicados', count: countIn(STATUS_GROUPS.PUBLICADO) },
+  { key: 'PENDIENTE', label: 'Pendientes', count: countIn(STATUS_GROUPS.PENDIENTE) },
+  { key: 'RECHAZADO', label: 'Rechazados', count: countIn(STATUS_GROUPS.RECHAZADO) },
+])
+
+const activeStatusLabel = computed(() => {
+  const label = statusChips.value.find((chip) => chip.key === activeStatus.value)?.label
+  return label ? label.toLowerCase() : 'todos los estados'
+})
+
+const visibleItems = computed(() => {
+  const group = STATUS_GROUPS[activeStatus.value]
+  if (!group) return items.value
+  return items.value.filter((r) => group.includes(r.status))
+})
+
+async function load(targetPage = page.value) {
   loading.value = true
   try {
     const data = await resourcesService.list({
       user_id: auth.user.id,
       status_filter: '', // todos los estados
-      page_size: 100,
+      page: targetPage,
+      page_size: pageSize,
     })
     items.value = data.items || []
+    total.value = data.total || 0
+    page.value = data.page || targetPage
+    pages.value = data.pages || 0
   } finally {
     loading.value = false
   }
+}
+
+function onPage(event) {
+  activeStatus.value = 'ALL'
+  load(event.page + 1)
 }
 
 function confirmDelete(resource) {

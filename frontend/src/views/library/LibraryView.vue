@@ -125,23 +125,13 @@
             <span>Fecha</span>
           </div>
 
-          <div v-for="r in visibleItems" :key="r.id" class="library-row">
-            <span class="tu-ext-badge tu-mono">{{ (r.extension || '—').toUpperCase() }}</span>
-            <RouterLink
-              :to="{ name: 'resource-detail', params: { id: r.id } }"
-              class="library-row__title no-underline"
-              :title="r.title"
-            >
-              {{ r.title }}
-            </RouterLink>
-            <div class="library-row__meta">
-              <span class="library-row__category">{{ categoryName(r.subcategory_id || r.category_id) }}</span>
-              <span class="library-row__version tu-mono">v{{ r.version || '1.0' }}</span>
-              <span class="library-row__size tu-mono">{{ formatSize(r.size_bytes) }}</span>
-              <span class="library-row__downloads">{{ r.download_count }}</span>
-              <span class="library-row__date tu-mono">{{ formatDate(r.created_at) }}</span>
-            </div>
-          </div>
+          <ResourceRow
+            v-for="r in visibleItems"
+            :key="r.id"
+            :resource="r"
+            :category-id="r.subcategory_id || r.category_id"
+            variant="compact"
+          />
         </div>
 
         <div v-if="store.pages > 1" class="flex justify-content-center mt-4">
@@ -163,10 +153,10 @@ import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import Paginator from 'primevue/paginator'
 import ResourceFilters from '@/components/resources/ResourceFilters.vue'
+import ResourceRow from '@/components/resources/ResourceRow.vue'
 import { useResourcesStore } from '@/stores/resources'
 import { useCategoriesStore } from '@/stores/categories'
 import { useAuthStore } from '@/stores/auth'
-import { formatSize, formatDate } from '@/utils/format'
 
 const store = useResourcesStore()
 const categoriesStore = useCategoriesStore()
@@ -207,10 +197,6 @@ const visibleItems = computed(() => {
   if (!activeExtension.value) return store.items
   return store.items.filter((r) => (r.extension || '').toUpperCase() === activeExtension.value)
 })
-
-function categoryName(id) {
-  return id ? categoriesStore.byId(id)?.name || '—' : '—'
-}
 
 function toggleCategory(id) {
   if (expanded.has(id)) expanded.delete(id)
