@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div class="tu-card flex align-items-center gap-3">
     <div class="tu-stat-icon">
       <i :class="icon"></i>

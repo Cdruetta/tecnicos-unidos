@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div>
     <h2 class="mt-0 mb-3 text-primary">Ingresar</h2>
     <form @submit.prevent="handleSubmit" class="flex flex-column gap-3">

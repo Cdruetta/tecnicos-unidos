@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div class="tu-container py-4">
     <div class="tu-page-header">
       <h1 class="tu-page-title">Subir recurso</h1>

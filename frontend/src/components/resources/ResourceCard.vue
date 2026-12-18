@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <Card class="h-full flex flex-column resource-card">
     <template #header>
       <div class="tu-thumb flex align-items-center justify-content-center">

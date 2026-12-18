@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div>
     <h2 class="mt-0 mb-3 text-primary">Restablecer contraseña</h2>
     <p class="text-color-secondary text-sm mb-3">

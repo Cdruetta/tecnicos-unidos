@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div class="home">
     <section class="tu-hero">
       <div class="tu-container">

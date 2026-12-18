@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div>
     <div>
       <h1 class="tu-page-title">Auditoría</h1>

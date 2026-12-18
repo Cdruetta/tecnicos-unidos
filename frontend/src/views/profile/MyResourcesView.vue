@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div class="tu-container py-4">
     <div class="flex align-items-center justify-content-between mb-4 gap-3 flex-wrap">
       <div class="tu-page-header">

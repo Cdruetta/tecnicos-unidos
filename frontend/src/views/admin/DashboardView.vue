@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div>
     <h1 class="tu-page-title">Resumen</h1>
     <p class="tu-page-subtitle">Indicadores generales de la plataforma.</p>

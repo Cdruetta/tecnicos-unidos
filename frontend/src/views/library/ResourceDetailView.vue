@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div class="tu-container py-4">
     <div v-if="loading" class="tu-empty">Cargando…</div>
     <div v-else-if="error" class="tu-alert tu-alert--error">{{ error }}</div>

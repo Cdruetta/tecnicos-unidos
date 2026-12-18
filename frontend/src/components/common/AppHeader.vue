@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <header class="app-header">
     <div class="tu-container flex align-items-center justify-content-between py-3 gap-3">
       <RouterLink to="/" class="no-underline flex align-items-center gap-2">
