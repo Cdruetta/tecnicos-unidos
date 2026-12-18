@@ -124,6 +124,12 @@ const routes = [
         component: () => import('@/views/admin/AuditView.vue'),
         meta: { title: 'Auditoría' },
       },
+      {
+        path: 'pricing',
+        name: 'admin-pricing',
+        component: () => import('@/views/admin/PricingView.vue'),
+        meta: { title: 'Tarifas', requiresAuth: true, requiresAdmin: true },
+      },
     ],
   },
 
