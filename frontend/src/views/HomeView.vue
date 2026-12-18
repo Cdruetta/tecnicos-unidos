@@ -83,7 +83,7 @@
           </div>
         </div>
 
-        <section v-if="auth.isAdmin" class="tu-section" style="margin-top: 2rem;">
+        <section v-if="auth.isAuthenticated" class="tu-section" style="margin-top: 2rem;">
           <div class="tu-section-header">
             <h2 class="tu-section-title">Tarifas</h2>
           </div>
