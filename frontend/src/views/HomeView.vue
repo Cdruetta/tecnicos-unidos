@@ -82,6 +82,23 @@
             />
           </div>
         </div>
+
+        <section v-if="auth.isAdmin" class="tu-section" style="margin-top: 2rem;">
+          <div class="tu-section-header">
+            <h2 class="tu-section-title">Tarifas</h2>
+          </div>
+          <div class="tu-card">
+            <p class="tu-muted mb-3">Lista completa de trabajos y mano de obra. Solo visible para administración.</p>
+            <RouterLink
+              to="/admin/pricing"
+              class="tu-button tu-button--secondary tu-button--small w-100"
+              style="margin-bottom: 1rem;"
+            >
+              <i class="pi pi-sync" aria-hidden="true"></i>
+              Gestionar tarifas
+            </RouterLink>
+          </div>
+        </section>
       </section>
     </div>
   </div>
