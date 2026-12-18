@@ -35,15 +35,18 @@
           <h2 class="tu-section-title">Categorías</h2>
           <RouterLink to="/library" class="text-sm font-medium">Ver biblioteca</RouterLink>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <Button
-            v-for="cat in categories"
-            :key="cat.id"
-            :label="cat.name"
-            severity="secondary"
-            outlined
-            size="small"
-            @click="$router.push({ path: '/library', query: { category_id: cat.id } })"
+        <div class="home-category-select">
+          <label class="tu-label" for="home-category">Explorar por categoría</label>
+          <Select
+            id="home-category"
+            v-model="selectedCategory"
+            :options="categories"
+            optionLabel="name"
+            optionValue="id"
+            placeholder="Todas las categorías"
+            showClear
+            aria-label="Filtrar por categoría"
+            @change="goToCategory"
           />
         </div>
       </section>
@@ -98,6 +101,7 @@ import { ref, onMounted } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 import Button from 'primevue/button'
 import InputText from 'primevue/inputtext'
+import Select from 'primevue/select'
 import { useAuthStore } from '@/stores/auth'
 import { useCategoriesStore } from '@/stores/categories'
 import { resourcesService } from '@/services/resources.service'
@@ -108,6 +112,7 @@ const categoriesStore = useCategoriesStore()
 const router = useRouter()
 
 const searchText = ref('')
+const selectedCategory = ref(null)
 const categories = ref([])
 const latest = ref([])
 const popular = ref([])
@@ -117,6 +122,11 @@ const loadingPopular = ref(true)
 function search() {
   const searchValue = searchText.value.trim()
   router.push({ name: 'library', query: searchValue ? { search: searchValue } : {} })
+}
+
+function goToCategory(event) {
+  const id = event.value
+  router.push({ name: 'library', query: id ? { category_id: id } : {} })
 }
 
 onMounted(async () => {

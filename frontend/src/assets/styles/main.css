@@ -246,6 +246,14 @@ samp {
   color: var(--tu-text);
 }
 
+.home-category-select {
+  max-width: 320px;
+}
+
+.home-category-select .p-select {
+  width: 100%;
+}
+
 .tu-card {
   background: var(--tu-surface);
   border: 1px solid var(--tu-border);
